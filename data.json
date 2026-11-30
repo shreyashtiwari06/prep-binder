@@ -544,10 +544,10 @@
    "title": "CASE WHEN and conditional aggregation",
    "date": "2026-11-27",
    "points": [
-    "Practice: LeetCode 1934",
-    "Notes PDF appears here when you ask Claude for “SQL Day 10”"
+    "Practice: LeetCode 1934 – Confirmation Rate"
    ],
-   "links": []
+   "links": [],
+   "pdf": "pdfs/SQL_Day10_CASE_WHEN_Conditional_Aggregation.pdf"
   },
   {
    "track": "Schedule",
