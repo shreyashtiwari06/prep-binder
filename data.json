@@ -534,10 +534,9 @@
    "day": 10,
    "title": "Replication: leader, follower, ISR",
    "date": "2026-11-27",
-   "points": [
-    "Notes PDF appears here when you ask Claude for “Kafka Day 10”"
-   ],
-   "links": []
+   "points": [],
+   "links": [],
+   "pdf": "pdfs/Kafka_Day10_Replication.pdf"
   },
   {
    "track": "SQL",
