@@ -59,6 +59,7 @@ Paste this whole file into a new chat (or say "read HANDOFF.md from my repo") so
   `track` is one of DSA, LLD, Kafka, SQL, Schedule. DSA/LLD items also have `"when": "Week 3, Mon Nov 23"`. Weekly plan PDFs use track `Schedule` with `day` = week number.
 - Video links: we send direct YouTube links; until then use YouTube search links (`https://www.youtube.com/results?search_query=take+U+forward+striver+<problem>`). Claude can't open YouTube or takeuforward.org itself.
 - To update the site, Claude uses `tools/push.py` with a GitHub token that **we paste at the start of the chat** (fine-grained token, only this repo, Contents: Read and write, 90 days). **Never store the token in the repo.**
+- **New account (from 30 Nov 2026):** `tools/push.py` doesn't work there, because the GitHub API is blocked in that environment unless GitHub is connected in claude.ai. Instead, clone the repo, commit, and `git push` over HTTPS with the token passed as an `http.extraHeader` Basic auth header (never written to a file).
 
 ## 7. How we like Claude to behave
 - Warm, honest, concise. Say plainly when something isn't possible or isn't sure (e.g. can't verify a video link) instead of guessing.
