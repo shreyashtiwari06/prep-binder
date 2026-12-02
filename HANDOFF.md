@@ -8,11 +8,11 @@ Paste this whole file into a new chat (or say "read HANDOFF.md from my repo") so
 - Both are **first-time learners of Kafka** and use these notes as their **only** Kafka source, so Kafka notes must be complete and in depth.
 - We study on weekdays, post updates in a WhatsApp group, and keep weekends light.
 
-## 2. Daily structure (weekdays, ~2 hrs 15 min) — updated Dec 2, 2026
+## 2. Daily structure (weekdays, ~2 hrs 20 min) — updated Dec 2, 2026
 | Block | Time |
 |---|---|
-| Recall: previous day's topics (no coding) + **one older DSA problem solved from scratch** (20-min timer, no peeking) | 20 min |
-| DSA: Striver A2Z sheet, **1 new problem a day, 2 only if they're easy** (watch Striver video, then solve) | 50 min |
+| Recall: **one older DSA problem solved from scratch** (20-min timer, no peeking; picks go through Week 2 problems) + a 10-min **look-back at one Week 1 topic each for LLD, Kafka and SQL, in order** (not yesterday's topics) | 30 min |
+| DSA: Striver A2Z sheet, **1 new problem a day, 2 only if they're easy** (watch Striver video, then solve) | 45 min |
 | LLD topic (sudoCODE videos + extra topics) | 25 min |
 | Kafka: **one topic per day, in depth** | 30 min |
 | SQL: one concept + one LeetCode SQL 50 problem | 10 min |
@@ -27,7 +27,7 @@ Paste this whole file into a new chat (or say "read HANDOFF.md from my repo") so
 - Week 4: Wed DSA 9 3 Sum / LLD Abstract Factory / Kafka 9 / SQL 9 · Thu 4 Sum / Builder / Kafka 10 / SQL 10 · Fri Largest Subarray 0 Sum / Prototype / Kafka 11 / SQL 11 · Sat Count Subarrays XOR K + revision / Adapter / Kafka 12 / SQL 12.
 - **Kafka**: Days 1–10 PDFs on site. Next PDFs: Day 11 (Fri Dec 4), Day 12 (Sat Dec 5). Kafka end date moved to Dec 16 (site counter `KAFKA_END`).
 - **SQL**: Days 1–10 PDFs on site. Next PDFs: Day 11 window functions I (LC 178), Day 12 window functions II (LC 180).
-- **DSA (A2Z arrays)** next after Week 4: Merge Overlapping Intervals, Merge Two Sorted Arrays Without Extra Space, Repeating and Missing, Count Inversions, Reverse Pairs, Max Product Subarray, then Binary Search step. Recall-from-scratch picks so far: Kadane's, Next Permutation, Count Subarray Sum K, Longest Consecutive Sequence.
+- **DSA (A2Z arrays)** next after Week 4: Merge Overlapping Intervals, Merge Two Sorted Arrays Without Extra Space, Repeating and Missing, Count Inversions, Reverse Pairs, Max Product Subarray, then Binary Search step. Recall-from-scratch picks (Week 2 problems): Kadane's, Next Permutation, Rearrange by Sign, Longest Consecutive Sequence used in Week 4; next: Majority Element, Print Max-Sum Subarray, Best Time to Buy and Sell Stock, Leaders in an Array. Week 1 look-back: Week 4 covered SOLID SRP–ISP, Kafka Days 1–4, SQL Days 1–4; next is DIP, Kafka Day 5, SQL Day 5, then Week 3 topics (DRY/KISS, Kafka 6, SQL 6, ...).
 - **LLD** after Adapter: Decorator, Facade, Proxy, Composite, ...
 - **API weekends**: never started yet. Sun Dec 6 = both Weekend 2 topics (API design 45 min + request handling 45 min). Then next weekends: DB + ORM, then security, then the project.
 - **Site**: the week strip shows Sat/Sun only when that week has tasks on them.

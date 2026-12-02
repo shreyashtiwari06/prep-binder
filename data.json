@@ -457,7 +457,8 @@
    "date": "2026-12-02",
    "points": [
     "3 Sum",
-    "Recall from scratch: Kadane's Algorithm"
+    "Recall from scratch (Week 2): Kadane's Algorithm",
+    "Week 1 look-back: SRP · Kafka Day 1 · SQL Day 1"
    ],
    "links": [
     {
@@ -507,7 +508,8 @@
    "date": "2026-12-03",
    "points": [
     "4 Sum",
-    "Recall from scratch: Next Permutation"
+    "Recall from scratch (Week 2): Next Permutation",
+    "Week 1 look-back: OCP · Kafka Day 2 · SQL Day 2"
    ],
    "links": [
     {
@@ -573,7 +575,8 @@
    "date": "2026-12-04",
    "points": [
     "Largest Subarray with 0 Sum",
-    "Recall from scratch: Count Subarray Sum Equals K"
+    "Recall from scratch (Week 2): Rearrange Array Elements by Sign",
+    "Week 1 look-back: LSP · Kafka Day 3 · SQL Day 3"
    ],
    "links": [
     {
@@ -590,7 +593,8 @@
    "date": "2026-12-05",
    "points": [
     "Count Subarrays with XOR K",
-    "Recall from scratch: Longest Consecutive Sequence",
+    "Recall from scratch (Week 2): Longest Consecutive Sequence",
+    "Week 1 look-back: ISP · Kafka Day 4 · SQL Day 4",
     "Weekly revision (30 min)"
    ],
    "links": [
