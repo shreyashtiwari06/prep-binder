@@ -8,30 +8,33 @@ Paste this whole file into a new chat (or say "read HANDOFF.md from my repo") so
 - Both are **first-time learners of Kafka** and use these notes as their **only** Kafka source, so Kafka notes must be complete and in depth.
 - We study on weekdays, post updates in a WhatsApp group, and keep weekends light.
 
-## 2. Daily structure (weekdays, ~2 hrs 15 min)
+## 2. Daily structure (weekdays, ~2 hrs 15 min) — updated Dec 2, 2026
 | Block | Time |
 |---|---|
-| Recall warm-up (previous day's topics + one older problem, no coding) | 10 min |
-| DSA: Striver A2Z sheet, **2 problems a day, 1 on hard days** (watch Striver video, then solve) | 60 min |
+| Recall: previous day's topics (no coding) + **one older DSA problem solved from scratch** (20-min timer, no peeking) | 20 min |
+| DSA: Striver A2Z sheet, **1 new problem a day, 2 only if they're easy** (watch Striver video, then solve) | 50 min |
 | LLD topic (sudoCODE videos + extra topics) | 25 min |
 | Kafka: **one topic per day, in depth** | 30 min |
 | SQL: one concept + one LeetCode SQL 50 problem | 10 min |
-| Mystery Pattern (Mon, Wed, Fri): one **medium array** LeetCode problem; we guess two pointers / hashing / sliding window ourselves. **Never reveal the pattern.** | 15 min |
 
-- Friday: only 1 new DSA problem + **30 min weekly revision** (redo problems we couldn't recall, skim one-line insights, quiz on the week's LLD/Kafka/SQL).
+- **Mystery Pattern problems were dropped on Dec 2** (too many problems meant DSA was getting skipped).
+- Last study day of the week: 1 new DSA problem + **30 min weekly revision** (redo problems we couldn't recall, skim one-line insights, quiz on the week's LLD/Kafka/SQL).
 - After every DSA problem we write a one-line insight.
-- Weekends: Saturday backlog only if needed; **API concepts 45 min Sat + 45 min Sun**.
+- Weekends: backlog only if needed; **API concepts ~45 min**.
 
-## 3. Where we are (as of Thu, Nov 26, 2026)
-- **Week 3 (Nov 23–29)** is live on the site. Week 4 Mon–Tue (Nov 30, Dec 1) is also on the site; Week 4 Wed–Fri still to plan.
-- **Kafka**: Days 1–8 done (PDFs on site). Next: Day 9 consumer groups and rebalancing (Thu Nov 26), Day 10 replication (Fri Nov 27).
-- **SQL**: Days 1–8 done. Next: Day 9 UNION vs UNION ALL (practice LC 1789), Day 10 CASE WHEN and conditional aggregation (LC 1934).
-- **DSA (A2Z arrays)**: Week 3 = Set Matrix Zeroes, Rotate Matrix, Spiral, Count Subarray Sum K, Pascal's Triangle, Majority II, 3 Sum, 4 Sum. Week 4 Mon: Largest Subarray 0 Sum, Subarrays XOR K; Tue: Merge Overlapping Intervals, Merge Sorted Arrays Without Extra Space. Continue with A2Z order after that (Repeating and Missing, Count Inversions, Reverse Pairs, Max Product Subarray, then Binary Search step).
-- **LLD**: OOP and SOLID done. Week 3: DRY/KISS/YAGNI/Law of Demeter, Singleton, Factory Method, Abstract Factory, Builder. Week 4: Prototype (Mon), Adapter (Tue).
+## 3. Where we are (as of Wed, Dec 2, 2026)
+- Week 3 stopped after Day 3 (Wed Nov 25): fever and office work, then travel. **Week 4 restarts from Week 3's Day 4 topics and runs Wed Dec 2 – Sat Dec 5** (4 study days), API design on Sun Dec 6. Plan PDF: `pdfs/Interview_Prep_Week4_Dec2-6.pdf` (`tools/week4.py`).
+- Week 4: Wed DSA 9 3 Sum / LLD Abstract Factory / Kafka 9 / SQL 9 · Thu 4 Sum / Builder / Kafka 10 / SQL 10 · Fri Largest Subarray 0 Sum / Prototype / Kafka 11 / SQL 11 · Sat Count Subarrays XOR K + revision / Adapter / Kafka 12 / SQL 12.
+- **Kafka**: Days 1–10 PDFs on site. Next PDFs: Day 11 (Fri Dec 4), Day 12 (Sat Dec 5). Kafka end date moved to Dec 16 (site counter `KAFKA_END`).
+- **SQL**: Days 1–10 PDFs on site. Next PDFs: Day 11 window functions I (LC 178), Day 12 window functions II (LC 180).
+- **DSA (A2Z arrays)** next after Week 4: Merge Overlapping Intervals, Merge Two Sorted Arrays Without Extra Space, Repeating and Missing, Count Inversions, Reverse Pairs, Max Product Subarray, then Binary Search step. Recall-from-scratch picks so far: Kadane's, Next Permutation, Count Subarray Sum K, Longest Consecutive Sequence.
+- **LLD** after Adapter: Decorator, Facade, Proxy, Composite, ...
+- **API weekends**: Sun Dec 6 API design; request handling (validation, errors, DTOs) next weekend, then DB + ORM, then security.
+- **Site**: the week strip shows Sat/Sun only when that week has tasks on them.
 - **Pending, not urgent**: upgrade Kafka Days 1–5 (add self-check quizzes to Days 1–3; add retention configs + `kafka-consumer-groups --reset-offsets` command + mistakes + quiz to Day 4; add `compression.type`, `max.request.size`, `message.max.bytes` + mistakes + quiz to Day 5).
 
 ## 4. Roadmaps still ahead
-**Kafka (finish by Dec 11, 30 min/day):** 9 Consumer groups & rebalancing · 10 Replication (leader/follower, ISR, controller picks new leader) · 11 Producer acks, retries, idempotent producer · 12 Delivery semantics · 13 Retention, log compaction, ZooKeeper vs KRaft (in detail: what ZooKeeper did, why removed, Raft controller quorum, metadata log, migration) · 14 Hands-on: Kafka in Docker + CLI · 15 Hands-on: producer/consumer in Python and Java · 16 Retries, dead letter queues, poison messages · 17 Idempotent consumers and duplicates · 18 Performance and scaling (why Kafka is fast, partition count, consumer lag) · 19 Outbox pattern and CDC · 20 Kafka in system design + mock interview. (Dropped: Kafka Streams, Connect, Schema Registry in depth.)
+**Kafka (finish by Dec 16, 30 min/day):** 9 Consumer groups & rebalancing · 10 Replication (leader/follower, ISR, controller picks new leader) · 11 Producer acks, retries, idempotent producer · 12 Delivery semantics · 13 Retention, log compaction, ZooKeeper vs KRaft (in detail: what ZooKeeper did, why removed, Raft controller quorum, metadata log, migration) · 14 Hands-on: Kafka in Docker + CLI · 15 Hands-on: producer/consumer in Python and Java · 16 Retries, dead letter queues, poison messages · 17 Idempotent consumers and duplicates · 18 Performance and scaling (why Kafka is fast, partition count, consumer lag) · 19 Outbox pattern and CDC · 20 Kafka in system design + mock interview. (Dropped: Kafka Streams, Connect, Schema Registry in depth.)
 
 **SQL (10 min/day, ~6 weeks total):** 11 Window functions I (ROW_NUMBER/RANK/DENSE_RANK, LC 178) · 12 Window functions II (LAG/LEAD, running totals, LC 180) · then CTEs, recursive CTEs, date/string functions, views, indexes (clustered vs non-clustered, composite, when they hurt), EXPLAIN, normalization 1NF–BCNF, transactions/ACID, isolation levels and anomalies, locking and deadlocks, optimistic vs pessimistic locking, SQL vs NoSQL, partitioning/sharding, hard patterns (Nth highest per group, consecutive records, top-N per group). Focus on **PostgreSQL**, note MySQL differences.
 

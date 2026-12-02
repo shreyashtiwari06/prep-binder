@@ -453,10 +453,11 @@
    "track": "DSA",
    "day": 9,
    "title": "3 Sum",
-   "when": "Week 3, Thu Nov 26",
-   "date": "2026-11-26",
+   "when": "Week 4, Wed Dec 2",
+   "date": "2026-12-02",
    "points": [
-    "3 Sum (hard day: 1 problem)"
+    "3 Sum",
+    "Recall from scratch: Kadane's Algorithm"
    ],
    "links": [
     {
@@ -469,8 +470,8 @@
    "track": "LLD",
    "day": 9,
    "title": "Abstract Factory pattern",
-   "when": "Week 3, Thu Nov 26",
-   "date": "2026-11-26",
+   "when": "Week 4, Wed Dec 2",
+   "date": "2026-12-02",
    "points": [
     "Families of related objects",
     "Factory Method vs Abstract Factory",
@@ -482,7 +483,7 @@
    "track": "Kafka",
    "day": 9,
    "title": "Consumer groups and rebalancing",
-   "date": "2026-11-26",
+   "date": "2026-12-02",
    "points": [],
    "links": [],
    "pdf": "pdfs/Kafka_Day9_Consumer_Groups_and_Rebalancing.pdf"
@@ -491,7 +492,7 @@
    "track": "SQL",
    "day": 9,
    "title": "UNION vs UNION ALL",
-   "date": "2026-11-26",
+   "date": "2026-12-02",
    "points": [
     "Practice: LeetCode 1789"
    ],
@@ -502,12 +503,11 @@
    "track": "DSA",
    "day": 10,
    "title": "4 Sum",
-   "when": "Week 3, Fri Nov 27",
-   "date": "2026-11-27",
+   "when": "Week 4, Thu Dec 3",
+   "date": "2026-12-03",
    "points": [
-    "4 Sum (hard day: 1 problem)",
-    "Weekly revision (30 min)",
-    "Mystery: LeetCode 523 – Continuous Subarray Sum"
+    "4 Sum",
+    "Recall from scratch: Next Permutation"
    ],
    "links": [
     {
@@ -520,8 +520,8 @@
    "track": "LLD",
    "day": 10,
    "title": "Builder pattern",
-   "when": "Week 3, Fri Nov 27",
-   "date": "2026-11-27",
+   "when": "Week 4, Thu Dec 3",
+   "date": "2026-12-03",
    "points": [
     "Many optional fields, built step by step",
     "Immutable results",
@@ -533,7 +533,7 @@
    "track": "Kafka",
    "day": 10,
    "title": "Replication: leader, follower, ISR",
-   "date": "2026-11-27",
+   "date": "2026-12-03",
    "points": [],
    "links": [],
    "pdf": "pdfs/Kafka_Day10_Replication.pdf"
@@ -542,7 +542,7 @@
    "track": "SQL",
    "day": 10,
    "title": "CASE WHEN and conditional aggregation",
-   "date": "2026-11-27",
+   "date": "2026-12-03",
    "points": [
     "Practice: LeetCode 1934 – Confirmation Rate"
    ],
@@ -559,21 +559,41 @@
    "links": []
   },
   {
+   "track": "Schedule",
+   "day": 4,
+   "title": "Week 4 plan (Dec 2 to 6)",
+   "date": "2026-12-02",
+   "pdf": "pdfs/Interview_Prep_Week4_Dec2-6.pdf"
+  },
+  {
    "track": "DSA",
    "day": 11,
-   "title": "Largest Subarray with 0 Sum and Subarrays with XOR K",
-   "when": "Week 4, Mon Nov 30",
-   "date": "2026-11-30",
+   "title": "Largest Subarray with 0 Sum",
+   "when": "Week 4, Fri Dec 4",
+   "date": "2026-12-04",
    "points": [
     "Largest Subarray with 0 Sum",
-    "Count Subarrays with XOR K",
-    "Mystery: LeetCode 16 – 3Sum Closest"
+    "Recall from scratch: Count Subarray Sum Equals K"
    ],
    "links": [
     {
      "label": "Striver: Largest Subarray with 0 Sum",
      "url": "https://www.youtube.com/results?search_query=take+U+forward+striver+largest+subarray+with+0+sum"
-    },
+    }
+   ]
+  },
+  {
+   "track": "DSA",
+   "day": 12,
+   "title": "Count Subarrays with XOR K",
+   "when": "Week 4, Sat Dec 5",
+   "date": "2026-12-05",
+   "points": [
+    "Count Subarrays with XOR K",
+    "Recall from scratch: Longest Consecutive Sequence",
+    "Weekly revision (30 min)"
+   ],
+   "links": [
     {
      "label": "Striver: Count Subarrays with XOR K",
      "url": "https://www.youtube.com/results?search_query=take+U+forward+striver+count+number+of+subarrays+with+given+xor+k"
@@ -581,32 +601,11 @@
    ]
   },
   {
-   "track": "DSA",
-   "day": 12,
-   "title": "Merge Intervals and Merge Sorted Arrays",
-   "when": "Week 4, Tue Dec 1",
-   "date": "2026-12-01",
-   "points": [
-    "Merge Overlapping Intervals",
-    "Merge Two Sorted Arrays Without Extra Space"
-   ],
-   "links": [
-    {
-     "label": "Striver: Merge Overlapping Intervals",
-     "url": "https://www.youtube.com/results?search_query=take+U+forward+striver+merge+overlapping+subintervals"
-    },
-    {
-     "label": "Striver: Merge Two Sorted Arrays Without Extra Space",
-     "url": "https://www.youtube.com/results?search_query=take+U+forward+striver+merge+two+sorted+arrays+without+extra+space"
-    }
-   ]
-  },
-  {
    "track": "LLD",
    "day": 11,
    "title": "Prototype pattern",
-   "when": "Week 4, Mon Nov 30",
-   "date": "2026-11-30",
+   "when": "Week 4, Fri Dec 4",
+   "date": "2026-12-04",
    "points": [
     "Creating new objects by copying an existing one",
     "Shallow vs deep copy",
@@ -618,8 +617,8 @@
    "track": "LLD",
    "day": 12,
    "title": "Adapter pattern (first structural pattern)",
-   "when": "Week 4, Tue Dec 1",
-   "date": "2026-12-01",
+   "when": "Week 4, Sat Dec 5",
+   "date": "2026-12-05",
    "points": [
     "Making incompatible interfaces work together",
     "Practice: adapt a third-party payment SDK to your PaymentMethod interface"
@@ -630,7 +629,7 @@
    "track": "Kafka",
    "day": 11,
    "title": "Producer acks, retries and the idempotent producer",
-   "date": "2026-11-30",
+   "date": "2026-12-04",
    "points": [
     "Notes PDF appears here when you ask Claude for “Kafka Day 11”"
    ],
@@ -640,7 +639,7 @@
    "track": "Kafka",
    "day": 12,
    "title": "Delivery semantics: at-most-once, at-least-once, exactly-once",
-   "date": "2026-12-01",
+   "date": "2026-12-05",
    "points": [
     "Notes PDF appears here when you ask Claude for “Kafka Day 12”"
    ],
@@ -650,7 +649,7 @@
    "track": "SQL",
    "day": 11,
    "title": "Window functions I: ROW_NUMBER, RANK, DENSE_RANK",
-   "date": "2026-11-30",
+   "date": "2026-12-04",
    "points": [
     "Practice: LeetCode 178 – Rank Scores",
     "Notes PDF appears here when you ask Claude for “SQL Day 11”"
@@ -661,7 +660,7 @@
    "track": "SQL",
    "day": 12,
    "title": "Window functions II: LAG, LEAD and running totals",
-   "date": "2026-12-01",
+   "date": "2026-12-05",
    "points": [
     "Practice: LeetCode 180 – Consecutive Numbers",
     "Notes PDF appears here when you ask Claude for “SQL Day 12”"

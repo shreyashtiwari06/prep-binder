@@ -199,7 +199,9 @@ button{font:inherit;color:inherit}
     if(!st.weekStart) return;
     const idx=ws.indexOf(st.weekStart);
     $("prev").disabled=idx<=0;$("next").disabled=idx<0||idx>=ws.length-1;
-    for(let k=0;k<5;k++){
+    const nDays=itemsOn(iso(addDays(D(st.weekStart),6))).length?7:(itemsOn(iso(addDays(D(st.weekStart),5))).length?6:5);
+    days.style.gridTemplateColumns="repeat("+nDays+",1fr)";
+    for(let k=0;k<nDays;k++){
       const d=addDays(D(st.weekStart),k),di=iso(d),list=itemsOn(di);
       const b=document.createElement("button");b.className="day";b.setAttribute("aria-pressed",String(di===st.sel));
       const all=list.length&&list.every(i=>st.done[idOf(i)]);
@@ -281,7 +283,7 @@ button{font:inherit;color:inherit}
   }
 
 
-  const START="2026-11-04", KAFKA_END="2026-12-11";
+  const START="2026-11-04", KAFKA_END="2026-12-16";
   const LINES=[
     "Two problems today beats ten problems someday.",
     "You don’t need to feel ready. You need to show up for today’s plan.",
