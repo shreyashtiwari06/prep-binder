@@ -17,6 +17,7 @@ Paste this whole file into a new chat (or say "read HANDOFF.md from my repo") so
 | Kafka: **one topic per day, in depth** | 30 min |
 | SQL: one concept + one LeetCode SQL 50 problem | 10 min |
 
+- **Rule for every weekly plan (set Dec 2, 2026):** recall never repeats yesterday. It rolls forward through older material in order, so earlier weeks keep getting revised: DSA from-scratch picks go through Week 2 problems, then Week 3's, and so on; the LLD/Kafka/SQL look-back goes through Week 1 topics, then Week 2's, then Week 3's. Continue from where the last plan stopped.
 - **Mystery Pattern problems were dropped on Dec 2** (too many problems meant DSA was getting skipped).
 - Last study day of the week: 1 new DSA problem + **30 min weekly revision** (redo problems we couldn't recall, skim one-line insights, quiz on the week's LLD/Kafka/SQL).
 - After every DSA problem we write a one-line insight.
