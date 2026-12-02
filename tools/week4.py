@@ -43,7 +43,7 @@ def card(d):
 
 s = [Paragraph("Interview Prep · Week 4", title),
      Paragraph("Dec 2 – Dec 6  ·  DSA (A2Z arrays) · LLD (creational patterns + Adapter) · Kafka Days 9–12 · SQL Days 9–12 · API concepts", sub), Spacer(1, 8),
-     box("<b>Fresh start:</b> Week 3 stopped after Day 3, so this week picks up from Week 3's Day 4 topics. Week 4 runs <b>Wednesday to Saturday</b> (4 study days), with API concepts on Sunday.", bg=WARM, bar=ACC), Spacer(1, 6),
+     box("<b>Fresh start:</b> Week 3 stopped after Day 3, so this week picks up from Week 3's Day 4 topics. Week 4 runs <b>Wednesday to Saturday</b> (4 study days), with both Weekend 2 API sessions on Sunday.", bg=WARM, bar=ACC), Spacer(1, 6),
      table([["Block", "Time"],
             ["Recall: last day's topics + <b>1 older problem solved from scratch</b> (code it, no peeking)", "20 min"],
             ["DSA: <b>1 new A2Z problem</b> (2 if they're easy)", "50 min"],
@@ -54,9 +54,10 @@ s = [Paragraph("Interview Prep · Week 4", title),
      box("<b>This week's focus:</b> finish the A2Z sum and prefix-sum problems (3 Sum, 4 Sum, 0-sum subarray, XOR K); close out the creational patterns and start structural ones with Adapter; Kafka moves from consumer groups and replication to producer guarantees and delivery semantics; SQL starts window functions. Notes PDFs for Kafka and SQL are on the site for Days 9 and 10 already; Days 11 and 12 appear when you ask for them.", bg=LIGHT, bar=NAVY), Spacer(1, 10)]
 for d in days: s.append(card(d))
 
-wk = [("Sun: API design (45 min)", "Resource naming, nested resources, versioning, pagination (offset vs cursor), filtering and sorting.<br/>"+q("When would you use cursor-based pagination over offset?")),
-      ("Also", "Catch up on anything pending from the week first. Request handling (validation, error responses, DTOs) moves to next weekend.")]
-hdr = Table([[Paragraph("Sun, Dec 6  ·  Backlog + API Concepts", ParagraphStyle("dh2", fontName="DVB", fontSize=12, leading=15, textColor=colors.white))]], colWidths=[W])
+wk = [("Part 1: API design (45 min)", "Resource naming, nested resources, versioning, pagination (offset vs cursor), filtering and sorting.<br/>"+q("When would you use cursor-based pagination over offset?")),
+      ("Part 2: Request handling (45 min)", "Validation (Pydantic / Bean Validation), consistent error responses, DTOs vs entities, how a request flows through FastAPI and Spring Boot.<br/>"+q("Why shouldn't you return database entities directly from an API?")),
+      ("Note", "These are the Weekend 2 API topics we hadn't started. Take a break between the two parts. If the week left any backlog, clear that first and move Part 2 to next weekend.")]
+hdr = Table([[Paragraph("Sun, Dec 6  ·  API Concepts (Weekend 2 topics, about 1.5 hrs)", ParagraphStyle("dh2", fontName="DVB", fontSize=12, leading=15, textColor=colors.white))]], colWidths=[W])
 hdr.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), ACC), ("LEFTPADDING", (0, 0), (-1, -1), 10), ("TOPPADDING", (0, 0), (-1, -1), 6), ("BOTTOMPADDING", (0, 0), (-1, -1), 6)]))
 wt = Table([[Paragraph(k, lab), Paragraph(v, body)] for k, v in wk], colWidths=[36*mm, W-36*mm])
 wt.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LINEBELOW", (0, 0), (-1, -2), 0.5, LINE), ("BOX", (0, 0), (-1, -1), 0.6, LINE), ("LEFTPADDING", (0, 0), (-1, -1), 8), ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5), ("BACKGROUND", (0, 0), (0, -1), LIGHT)]))

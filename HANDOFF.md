@@ -23,13 +23,13 @@ Paste this whole file into a new chat (or say "read HANDOFF.md from my repo") so
 - Weekends: backlog only if needed; **API concepts ~45 min**.
 
 ## 3. Where we are (as of Wed, Dec 2, 2026)
-- Week 3 stopped after Day 3 (Wed Nov 25): fever and office work, then travel. **Week 4 restarts from Week 3's Day 4 topics and runs Wed Dec 2 – Sat Dec 5** (4 study days), API design on Sun Dec 6. Plan PDF: `pdfs/Interview_Prep_Week4_Dec2-6.pdf` (`tools/week4.py`).
+- Week 3 stopped after Day 3 (Wed Nov 25): fever and office work, then travel. **Week 4 restarts from Week 3's Day 4 topics and runs Wed Dec 2 – Sat Dec 5** (4 study days), both Weekend 2 API sessions on Sun Dec 6. Plan PDF: `pdfs/Interview_Prep_Week4_Dec2-6.pdf` (`tools/week4.py`).
 - Week 4: Wed DSA 9 3 Sum / LLD Abstract Factory / Kafka 9 / SQL 9 · Thu 4 Sum / Builder / Kafka 10 / SQL 10 · Fri Largest Subarray 0 Sum / Prototype / Kafka 11 / SQL 11 · Sat Count Subarrays XOR K + revision / Adapter / Kafka 12 / SQL 12.
 - **Kafka**: Days 1–10 PDFs on site. Next PDFs: Day 11 (Fri Dec 4), Day 12 (Sat Dec 5). Kafka end date moved to Dec 16 (site counter `KAFKA_END`).
 - **SQL**: Days 1–10 PDFs on site. Next PDFs: Day 11 window functions I (LC 178), Day 12 window functions II (LC 180).
 - **DSA (A2Z arrays)** next after Week 4: Merge Overlapping Intervals, Merge Two Sorted Arrays Without Extra Space, Repeating and Missing, Count Inversions, Reverse Pairs, Max Product Subarray, then Binary Search step. Recall-from-scratch picks so far: Kadane's, Next Permutation, Count Subarray Sum K, Longest Consecutive Sequence.
 - **LLD** after Adapter: Decorator, Facade, Proxy, Composite, ...
-- **API weekends**: Sun Dec 6 API design; request handling (validation, errors, DTOs) next weekend, then DB + ORM, then security.
+- **API weekends**: never started yet. Sun Dec 6 = both Weekend 2 topics (API design 45 min + request handling 45 min). Then next weekends: DB + ORM, then security, then the project.
 - **Site**: the week strip shows Sat/Sun only when that week has tasks on them.
 - **Pending, not urgent**: upgrade Kafka Days 1–5 (add self-check quizzes to Days 1–3; add retention configs + `kafka-consumer-groups --reset-offsets` command + mistakes + quiz to Day 4; add `compression.type`, `max.request.size`, `message.max.bytes` + mistakes + quiz to Day 5).
 
