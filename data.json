@@ -634,10 +634,9 @@
    "day": 11,
    "title": "Producer acks, retries and the idempotent producer",
    "date": "2026-12-05",
-   "points": [
-    "Notes PDF appears here when you ask Claude for “Kafka Day 11”"
-   ],
-   "links": []
+   "points": [],
+   "links": [],
+   "pdf": "pdfs/Kafka_Day11_Producer_Acks_and_Idempotence.pdf"
   },
   {
    "track": "Kafka",
@@ -655,10 +654,10 @@
    "title": "Window functions I: ROW_NUMBER, RANK, DENSE_RANK",
    "date": "2026-12-05",
    "points": [
-    "Practice: LeetCode 178 – Rank Scores",
-    "Notes PDF appears here when you ask Claude for “SQL Day 11”"
+    "Practice: LeetCode 178 – Rank Scores"
    ],
-   "links": []
+   "links": [],
+   "pdf": "pdfs/SQL_Day11_Window_Functions_I.pdf"
   },
   {
    "track": "SQL",
