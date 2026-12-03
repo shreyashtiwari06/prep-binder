@@ -453,8 +453,8 @@
    "track": "DSA",
    "day": 9,
    "title": "3 Sum",
-   "when": "Week 4, Wed Dec 2",
-   "date": "2026-12-02",
+   "when": "Week 4, Thu Dec 3",
+   "date": "2026-12-03",
    "points": [
     "3 Sum",
     "Recall from scratch (Week 2): Kadane's Algorithm",
@@ -471,8 +471,8 @@
    "track": "LLD",
    "day": 9,
    "title": "Abstract Factory pattern",
-   "when": "Week 4, Wed Dec 2",
-   "date": "2026-12-02",
+   "when": "Week 4, Thu Dec 3",
+   "date": "2026-12-03",
    "points": [
     "Families of related objects",
     "Factory Method vs Abstract Factory",
@@ -484,7 +484,7 @@
    "track": "Kafka",
    "day": 9,
    "title": "Consumer groups and rebalancing",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "points": [],
    "links": [],
    "pdf": "pdfs/Kafka_Day9_Consumer_Groups_and_Rebalancing.pdf"
@@ -493,7 +493,7 @@
    "track": "SQL",
    "day": 9,
    "title": "UNION vs UNION ALL",
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "points": [
     "Practice: LeetCode 1789"
    ],
@@ -504,8 +504,8 @@
    "track": "DSA",
    "day": 10,
    "title": "4 Sum",
-   "when": "Week 4, Thu Dec 3",
-   "date": "2026-12-03",
+   "when": "Week 4, Fri Dec 4",
+   "date": "2026-12-04",
    "points": [
     "4 Sum",
     "Recall from scratch (Week 2): Next Permutation",
@@ -522,8 +522,8 @@
    "track": "LLD",
    "day": 10,
    "title": "Builder pattern",
-   "when": "Week 4, Thu Dec 3",
-   "date": "2026-12-03",
+   "when": "Week 4, Fri Dec 4",
+   "date": "2026-12-04",
    "points": [
     "Many optional fields, built step by step",
     "Immutable results",
@@ -535,7 +535,7 @@
    "track": "Kafka",
    "day": 10,
    "title": "Replication: leader, follower, ISR",
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "points": [],
    "links": [],
    "pdf": "pdfs/Kafka_Day10_Replication.pdf"
@@ -544,7 +544,7 @@
    "track": "SQL",
    "day": 10,
    "title": "CASE WHEN and conditional aggregation",
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "points": [
     "Practice: LeetCode 1934 – Confirmation Rate"
    ],
@@ -563,20 +563,21 @@
   {
    "track": "Schedule",
    "day": 4,
-   "title": "Week 4 plan (Dec 2 to 6)",
-   "date": "2026-12-02",
-   "pdf": "pdfs/Interview_Prep_Week4_Dec2-6.pdf"
+   "title": "Week 4 plan (Dec 3 to 6)",
+   "date": "2026-12-03",
+   "pdf": "pdfs/Interview_Prep_Week4_Dec3-6.pdf"
   },
   {
    "track": "DSA",
    "day": 11,
    "title": "Largest Subarray with 0 Sum",
-   "when": "Week 4, Fri Dec 4",
-   "date": "2026-12-04",
+   "when": "Week 4, Sat Dec 5",
+   "date": "2026-12-05",
    "points": [
     "Largest Subarray with 0 Sum",
     "Recall from scratch (Week 2): Rearrange Array Elements by Sign",
-    "Week 1 look-back: LSP · Kafka Day 3 · SQL Day 3"
+    "Week 1 look-back: LSP · Kafka Day 3 · SQL Day 3",
+    "Weekly revision (30 min)"
    ],
    "links": [
     {
@@ -589,13 +590,12 @@
    "track": "DSA",
    "day": 12,
    "title": "Count Subarrays with XOR K",
-   "when": "Week 4, Sat Dec 5",
-   "date": "2026-12-05",
+   "when": "Week 5, Mon Dec 7",
+   "date": "2026-12-07",
    "points": [
     "Count Subarrays with XOR K",
     "Recall from scratch (Week 2): Longest Consecutive Sequence",
-    "Week 1 look-back: ISP · Kafka Day 4 · SQL Day 4",
-    "Weekly revision (30 min)"
+    "Week 1 look-back: ISP · Kafka Day 4 · SQL Day 4"
    ],
    "links": [
     {
@@ -608,8 +608,8 @@
    "track": "LLD",
    "day": 11,
    "title": "Prototype pattern",
-   "when": "Week 4, Fri Dec 4",
-   "date": "2026-12-04",
+   "when": "Week 4, Sat Dec 5",
+   "date": "2026-12-05",
    "points": [
     "Creating new objects by copying an existing one",
     "Shallow vs deep copy",
@@ -621,8 +621,8 @@
    "track": "LLD",
    "day": 12,
    "title": "Adapter pattern (first structural pattern)",
-   "when": "Week 4, Sat Dec 5",
-   "date": "2026-12-05",
+   "when": "Week 5, Mon Dec 7",
+   "date": "2026-12-07",
    "points": [
     "Making incompatible interfaces work together",
     "Practice: adapt a third-party payment SDK to your PaymentMethod interface"
@@ -633,7 +633,7 @@
    "track": "Kafka",
    "day": 11,
    "title": "Producer acks, retries and the idempotent producer",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "points": [
     "Notes PDF appears here when you ask Claude for “Kafka Day 11”"
    ],
@@ -643,7 +643,7 @@
    "track": "Kafka",
    "day": 12,
    "title": "Delivery semantics: at-most-once, at-least-once, exactly-once",
-   "date": "2026-12-05",
+   "date": "2026-12-07",
    "points": [
     "Notes PDF appears here when you ask Claude for “Kafka Day 12”"
    ],
@@ -653,7 +653,7 @@
    "track": "SQL",
    "day": 11,
    "title": "Window functions I: ROW_NUMBER, RANK, DENSE_RANK",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "points": [
     "Practice: LeetCode 178 – Rank Scores",
     "Notes PDF appears here when you ask Claude for “SQL Day 11”"
@@ -664,7 +664,7 @@
    "track": "SQL",
    "day": 12,
    "title": "Window functions II: LAG, LEAD and running totals",
-   "date": "2026-12-05",
+   "date": "2026-12-07",
    "points": [
     "Practice: LeetCode 180 – Consecutive Numbers",
     "Notes PDF appears here when you ask Claude for “SQL Day 12”"
