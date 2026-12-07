@@ -571,13 +571,12 @@
    "track": "DSA",
    "day": 11,
    "title": "Largest Subarray with 0 Sum",
-   "when": "Week 4, Sat Dec 5",
-   "date": "2026-12-05",
+   "when": "Week 5, Mon Dec 7",
+   "date": "2026-12-07",
    "points": [
     "Largest Subarray with 0 Sum",
     "Recall from scratch (Week 2): Rearrange Array Elements by Sign",
-    "Week 1 look-back: LSP · Kafka Day 3 · SQL Day 3",
-    "Weekly revision (30 min)"
+    "Week 1 look-back: LSP · Kafka Day 3 · SQL Day 3"
    ],
    "links": [
     {
@@ -590,8 +589,8 @@
    "track": "DSA",
    "day": 12,
    "title": "Count Subarrays with XOR K",
-   "when": "Week 5, Mon Dec 7",
-   "date": "2026-12-07",
+   "when": "Week 5, Tue Dec 8",
+   "date": "2026-12-08",
    "points": [
     "Count Subarrays with XOR K",
     "Recall from scratch (Week 2): Longest Consecutive Sequence",
@@ -608,8 +607,8 @@
    "track": "LLD",
    "day": 11,
    "title": "Prototype pattern",
-   "when": "Week 4, Sat Dec 5",
-   "date": "2026-12-05",
+   "when": "Week 5, Mon Dec 7",
+   "date": "2026-12-07",
    "points": [
     "Creating new objects by copying an existing one",
     "Shallow vs deep copy",
@@ -621,8 +620,8 @@
    "track": "LLD",
    "day": 12,
    "title": "Adapter pattern (first structural pattern)",
-   "when": "Week 5, Mon Dec 7",
-   "date": "2026-12-07",
+   "when": "Week 5, Tue Dec 8",
+   "date": "2026-12-08",
    "points": [
     "Making incompatible interfaces work together",
     "Practice: adapt a third-party payment SDK to your PaymentMethod interface"
@@ -633,7 +632,7 @@
    "track": "Kafka",
    "day": 11,
    "title": "Producer acks, retries and the idempotent producer",
-   "date": "2026-12-05",
+   "date": "2026-12-07",
    "points": [],
    "links": [],
    "pdf": "pdfs/Kafka_Day11_Producer_Acks_and_Idempotence.pdf"
@@ -642,7 +641,7 @@
    "track": "Kafka",
    "day": 12,
    "title": "Delivery semantics: at-most-once, at-least-once, exactly-once",
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "points": [
     "Notes PDF appears here when you ask Claude for “Kafka Day 12”"
    ],
@@ -652,7 +651,7 @@
    "track": "SQL",
    "day": 11,
    "title": "Window functions I: ROW_NUMBER, RANK, DENSE_RANK",
-   "date": "2026-12-05",
+   "date": "2026-12-07",
    "points": [
     "Practice: LeetCode 178 – Rank Scores"
    ],
@@ -663,12 +662,173 @@
    "track": "SQL",
    "day": 12,
    "title": "Window functions II: LAG, LEAD and running totals",
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "points": [
     "Practice: LeetCode 180 – Consecutive Numbers",
     "Notes PDF appears here when you ask Claude for “SQL Day 12”"
    ],
    "links": []
+  },
+  {
+   "track": "DSA",
+   "day": 13,
+   "title": "Merge Overlapping Intervals",
+   "when": "Week 5, Wed Dec 9",
+   "date": "2026-12-09",
+   "points": [
+    "Merge Overlapping Intervals",
+    "Recall from scratch (Week 2): Majority Element (Moore's Voting)",
+    "Week 1 look-back: DIP · Kafka Day 5 · SQL Day 5"
+   ],
+   "links": [
+    {
+     "label": "Striver: Merge Overlapping Intervals",
+     "url": "https://www.youtube.com/results?search_query=take+U+forward+striver+merge+overlapping+intervals"
+    }
+   ]
+  },
+  {
+   "track": "LLD",
+   "day": 13,
+   "title": "Decorator pattern",
+   "when": "Week 5, Wed Dec 9",
+   "date": "2026-12-09",
+   "points": [
+    "Adding behaviour by wrapping an object instead of subclassing",
+    "Practice: coffee with add-ons, or a logging/caching wrapper around a service"
+   ],
+   "links": []
+  },
+  {
+   "track": "Kafka",
+   "day": 13,
+   "title": "Retention, log compaction, ZooKeeper vs KRaft",
+   "date": "2026-12-09",
+   "points": [
+    "Notes PDF appears here when you ask Claude for “Kafka Day 13”"
+   ],
+   "links": []
+  },
+  {
+   "track": "SQL",
+   "day": 13,
+   "title": "CTEs (WITH clauses)",
+   "date": "2026-12-09",
+   "points": [
+    "Practice: LeetCode 185 – Department Top Three Salaries",
+    "Notes PDF appears here when you ask Claude for “SQL Day 13”"
+   ],
+   "links": []
+  },
+  {
+   "track": "DSA",
+   "day": 14,
+   "title": "Merge Two Sorted Arrays Without Extra Space",
+   "when": "Week 5, Thu Dec 10",
+   "date": "2026-12-10",
+   "points": [
+    "Merge Two Sorted Arrays Without Extra Space",
+    "Recall from scratch (Week 2): Print the Max-Sum Subarray",
+    "Week 2 look-back: DRY/KISS/YAGNI · Kafka Day 6 · SQL Day 6"
+   ],
+   "links": [
+    {
+     "label": "Striver: Merge Two Sorted Arrays Without Extra Space",
+     "url": "https://www.youtube.com/results?search_query=take+U+forward+striver+merge+two+sorted+arrays+without+extra+space"
+    }
+   ]
+  },
+  {
+   "track": "LLD",
+   "day": 14,
+   "title": "Facade pattern",
+   "when": "Week 5, Thu Dec 10",
+   "date": "2026-12-10",
+   "points": [
+    "One simple entry point over a complex subsystem",
+    "Practice: an OrderFacade over inventory, payment and shipping"
+   ],
+   "links": []
+  },
+  {
+   "track": "Kafka",
+   "day": 14,
+   "title": "Hands-on: Kafka in Docker + CLI",
+   "date": "2026-12-10",
+   "points": [
+    "Notes PDF appears here when you ask Claude for “Kafka Day 14”"
+   ],
+   "links": []
+  },
+  {
+   "track": "SQL",
+   "day": 14,
+   "title": "Recursive CTEs: hierarchies and series",
+   "date": "2026-12-10",
+   "points": [
+    "Practice: build an org chart from an employees table",
+    "Notes PDF appears here when you ask Claude for “SQL Day 14”"
+   ],
+   "links": []
+  },
+  {
+   "track": "DSA",
+   "day": 15,
+   "title": "Find the Repeating and Missing Number",
+   "when": "Week 5, Fri Dec 11",
+   "date": "2026-12-11",
+   "points": [
+    "Find the Repeating and Missing Number",
+    "Recall from scratch (Week 2): Best Time to Buy and Sell Stock",
+    "Week 2 look-back: Singleton · Kafka Day 7 · SQL Day 7",
+    "Weekly revision (30 min)"
+   ],
+   "links": [
+    {
+     "label": "Striver: Find the Repeating and Missing Number",
+     "url": "https://www.youtube.com/results?search_query=take+U+forward+striver+find+the+repeating+and+missing+number"
+    }
+   ]
+  },
+  {
+   "track": "LLD",
+   "day": 15,
+   "title": "Proxy pattern",
+   "when": "Week 5, Fri Dec 11",
+   "date": "2026-12-11",
+   "points": [
+    "A stand-in that controls access: lazy loading, caching, access checks",
+    "Practice: a lazy-loading image proxy or a rate-limited API client"
+   ],
+   "links": []
+  },
+  {
+   "track": "Kafka",
+   "day": 15,
+   "title": "Hands-on: producer and consumer in Python and Java",
+   "date": "2026-12-11",
+   "points": [
+    "Notes PDF appears here when you ask Claude for “Kafka Day 15”"
+   ],
+   "links": []
+  },
+  {
+   "track": "SQL",
+   "day": 15,
+   "title": "Date and string functions",
+   "date": "2026-12-11",
+   "points": [
+    "Practice: LeetCode 1193 – Monthly Transactions I",
+    "Notes PDF appears here when you ask Claude for “SQL Day 15”"
+   ],
+   "links": []
+  },
+  {
+   "track": "Schedule",
+   "day": 5,
+   "title": "Week 5 plan (Dec 7 to 13)",
+   "date": "2026-12-07",
+   "pdf": "pdfs/Interview_Prep_Week5_Dec7-13.pdf"
   }
  ]
 }
