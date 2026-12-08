@@ -1,6 +1,6 @@
 {
   "title": "Daily Scenario",
-  "note": "Generic backend scenarios. Answer in your own stack (FastAPI / Spring Boot). Answers drop next day.",
+  "note": "Generic interview scenarios, 2 a day, rotating across Backend, LLD, DSA and HLD. LLD and DSA use only topics already covered. Answer in your own stack (FastAPI / Spring Boot). Answers drop next day.",
   "days": [
     {
       "day": 1,
@@ -22,153 +22,153 @@
     {
       "day": 2,
       "date": "2026-12-09",
-      "level": "Basics",
+      "level": "Backend + LLD",
       "questions": [
         {
-          "title": "Passwords stored in plain text",
+          "title": "Backend · Passwords stored in plain text",
           "q": "You join a project and find passwords stored as plain text in the users table. What risks does this create and how do you fix it without forcing all users to reset?",
           "a": "1) Risk: one DB leak/backup leak exposes every user, and users reuse passwords on other sites.\n2) Use a slow, salted hash: bcrypt/argon2 (passlib in Python, BCryptPasswordEncoder in Spring). Never MD5/SHA1, never encryption.\n3) Migration: hash all existing plain passwords in a one-time script (bcrypt(plain)), or hash on next successful login.\n4) Restrict who can read the DB and logs; make sure passwords are not logged in requests.\nKey point: store hashes, compare with the library's verify function."
         },
         {
-          "title": "One query is slow",
-          "q": "SELECT * FROM orders WHERE customer_id = 42 takes 5 seconds. The table has 50 lakh rows. How do you find out why and fix it?",
-          "a": "1) Run EXPLAIN / EXPLAIN ANALYZE: look for a full table scan (Seq Scan).\n2) Add an index on customer_id (composite like (customer_id, created_at) if you also sort/filter by date).\n3) Select only needed columns instead of SELECT *.\n4) Re-check EXPLAIN: should now use Index Scan.\n5) Know the trade-off: indexes speed reads but slow writes and use space.\nKey point: always prove with EXPLAIN before and after, don't guess."
+          "title": "LLD · Payment class keeps growing",
+          "q": "PaymentService.pay() has a big if/else for UPI, card and netbanking. Every new payment method means editing this class, and last week adding Wallet broke card payments. Which design principles are being broken, and how would you redesign it?",
+          "a": "1) Broken: Open/Closed (you must modify the class to extend it) and Single Responsibility (one class knows every method's details).\n2) Define a PaymentMethod interface with pay(amount); one class per method: UpiPayment, CardPayment, WalletPayment.\n3) PaymentService depends on the interface, not the classes (Dependency Inversion). A factory or registry picks the implementation by type (Spring can inject a Map of beans; in Python a dict of type → class).\n4) Adding Wallet = a new class + registering it. Existing classes aren't touched, so card payments can't break.\n5) Each payment class is unit-tested on its own.\nKey point: a growing if/else on 'type' is a signal for an interface + polymorphism + a factory (the Strategy pattern)."
         }
       ]
     },
     {
       "day": 3,
       "date": "2026-12-10",
-      "level": "Basics",
+      "level": "DSA + HLD",
       "questions": [
         {
-          "title": "Secrets pushed to GitHub",
-          "q": "A developer committed the DB password and an API key to a public GitHub repo. What do you do immediately and what do you change so it never happens again?",
-          "a": "Immediately:\n1) Rotate the secrets (change DB password, revoke API key): deleting the commit is not enough, it is already exposed.\n2) Check access logs for misuse.\n3) Remove from git history (git filter-repo/BFG) after rotation.\nPrevent:\n4) Keep secrets in env variables / secret manager, never in code; .env in .gitignore.\n5) Add secret scanning (GitHub secret scanning, pre-commit hooks).\nKey point: rotate first, clean up second."
+          "title": "DSA · Best day to buy and sell",
+          "q": "You have a stock's closing prices for the last N days. A trader can buy once and sell once, later. Find the maximum profit. A teammate used two nested loops and it times out for 10 lakh days. How do you make it fast?",
+          "a": "Pattern: Best Time to Buy and Sell Stock.\n1) Brute force: try every buy day with every later sell day: O(n²). Too slow for 10 lakh.\n2) Optimal: scan once, keep the lowest price seen so far; at each day profit = price − min_so_far; track the best profit.\n3) Complexity: O(n) time, O(1) space.\n4) Edge cases: prices only fall → profit 0 (don't trade); only 1 day → 0; the minimum must come before the sell day, which the single left-to-right scan guarantees.\n5) Follow-up: unlimited transactions → add up every positive day-to-day rise.\nKey point: 'best pair where one comes before the other' = track the best-so-far while scanning."
         },
         {
-          "title": "N+1 queries",
-          "q": "An API lists 100 orders with their customer name. Logs show 101 SQL queries per request. What is this problem called and how do you fix it?",
-          "a": "1) N+1 problem: 1 query for orders + 1 query per order to load its customer (lazy loading).\n2) Fix with a JOIN / eager load: JOIN FETCH or @EntityGraph in JPA; joinedload/selectinload in SQLAlchemy.\n3) Or batch load: WHERE customer_id IN (...).\n4) Turn on SQL logging in dev to catch it early.\nKey point: watch the number of queries per request, not just the time of one query."
+          "title": "HLD · Design a URL shortener",
+          "q": "Design a URL shortener like bit.ly: POST a long URL and get a short code; GET /abc123 redirects to the long URL. Expect about 10 crore redirects a day and far more reads than writes.",
+          "a": "1) APIs: POST /urls {long_url} → {code}; GET /{code} → redirect.\n2) Scale: 10 crore/day ≈ 1,200 redirects/sec on average, more at peak. Reads dominate.\n3) Short code: base62-encode a unique ID from a counter/ID generator (7 characters ≈ 3.5 trillion codes), or a random code with a unique constraint and retry on collision.\n4) Storage: a simple table code (primary key) → long_url, created_at, expires_at. It's a key-value lookup.\n5) Reads: cache hot codes in Redis (cache-aside); add read replicas if needed.\n6) 301 vs 302: 301 is cached by browsers (less load, but you lose click counts); 302 if you need analytics. Log clicks asynchronously (e.g. to Kafka).\n7) Extras: rate-limit creation, block malicious URLs, unique custom aliases, expiry.\nKey point: it's read-heavy, so cache; the core design choice is how you generate unique short codes."
         }
       ]
     },
     {
       "day": 4,
       "date": "2026-12-12",
-      "level": "Basics → Intermediate",
+      "level": "Backend + DSA",
       "questions": [
         {
-          "title": "Lost update",
+          "title": "Backend · Lost update",
           "q": "Two support agents open the same order. One changes the address, the other changes the quantity, both click save. One change silently disappears. Why, and how do you prevent it?",
           "a": "1) Lost update: both read version A, both write full row, last write wins.\n2) Optimistic locking: add a version column; UPDATE ... WHERE id=? AND version=?; if 0 rows updated → conflict (409), ask user to reload. (@Version in JPA, version_id_col in SQLAlchemy.)\n3) Pessimistic locking: SELECT ... FOR UPDATE when conflicts are frequent and short.\n4) Update only changed fields (PATCH), not the full row.\nKey point: optimistic for low conflict (most web apps), pessimistic for high-contention rows like stock."
         },
         {
-          "title": "Slow email in signup",
-          "q": "Signup takes 4 seconds because it sends a welcome email inside the request. Sometimes the email server is down and signup fails completely. How do you redesign it?",
-          "a": "1) Signup should not depend on email: save user, return 201 quickly.\n2) Send email asynchronously: background task (FastAPI BackgroundTasks / Spring @Async) for simple cases, or a queue (Kafka/RabbitMQ/Celery) for reliability.\n3) With a queue, a worker retries with backoff if the email server is down.\n4) Store email status so failed emails can be retried or alerted.\nKey point: move slow, non-critical side effects out of the request path."
+          "title": "DSA · Balance back to where it started",
+          "q": "A wallet app logs each day's net balance change, e.g. +500, −200, −300, +100. Find the longest stretch of consecutive days where the total change is exactly zero.",
+          "a": "Pattern: Largest Subarray with 0 Sum (prefix sum + hashmap).\n1) Brute force: check every subarray's sum: O(n²).\n2) Optimal: keep a running prefix sum. If the same prefix sum appeared earlier at index i, the days i+1..j add up to 0.\n3) Store only the FIRST index of each prefix sum (to get the longest stretch); seed {0: −1} so a zero-sum stretch starting at day 0 counts.\n4) Complexity: O(n) time, O(n) space.\n5) Edge cases: no zero stretch → 0; all zeros → whole array; negative values are why a sliding window doesn't work here.\nKey point: 'subarray with sum X' when values can be negative → prefix sum + hashmap."
         }
       ]
     },
     {
       "day": 5,
       "date": "2026-12-13",
-      "level": "Intermediate",
+      "level": "LLD + HLD",
       "questions": [
         {
-          "title": "Prod-only bug",
-          "q": "A bug happens only in production, randomly, and you can't reproduce it locally. How do you debug it?",
-          "a": "1) Collect facts: exact time, user, request, frequency. Correlate with deploys/traffic.\n2) Logs with a request/correlation ID so you can follow one request end to end.\n3) Compare environments: data volume, config, concurrency, versions.\n4) Think 'random' = race condition, timeout, specific data, one bad instance/node, memory leak.\n5) Add targeted logging/metrics, deploy, wait for it again; reproduce with prod-like data in staging.\nKey point: show a structured approach and observability, not guessing."
+          "title": "LLD · Singleton gone wrong",
+          "q": "A teammate made DatabaseConfig and OrderService singletons with a static getInstance(). Now unit tests interfere with each other, and under load the app sometimes creates two instances. What went wrong, and when is a Singleton actually OK?",
+          "a": "1) Two instances: lazy initialisation isn't thread-safe; two threads both see null and both create one. Fix: eager init, the holder idiom or an enum in Java, a module-level instance in Python, or double-checked locking with volatile.\n2) Tests interfere: a singleton is global state shared across tests, and you can't swap in a fake.\n3) Overuse: OrderService doesn't need a hand-made singleton. Let the framework manage one instance and inject it (Spring beans are singleton-scoped by default; FastAPI Depends with a cached provider).\n4) OK for a truly shared resource like config, a connection pool or a logger, ideally created by the framework.\nKey point: having one instance is fine; global access through getInstance() is the problem. Prefer dependency injection."
         },
         {
-          "title": "Kafka consumer processes twice",
-          "q": "Your consumer reads a 'payment_done' event, sends an invoice email, then crashes before committing the offset. After restart it sends the invoice again. Why, and how do you handle it?",
-          "a": "1) Kafka gives at-least-once by default: offset not committed → message redelivered.\n2) Make the consumer idempotent: store processed event IDs (unique constraint) and skip duplicates.\n3) Commit offset after successful processing (manual commit), never before.\n4) Producer side: enable.idempotence=true, acks=all to avoid producer duplicates.\nKey point: assume duplicates will happen; design the consumer to handle them."
+          "title": "HLD · Design a notification service",
+          "q": "Design a notification service: other services ask it to send email, SMS and push notifications. It must not lose messages, must retry when a provider is down, and users must not get the same SMS twice.",
+          "a": "1) Intake: services publish a 'notification_requested' event (event_id, user, channel, template, data) to Kafka, or call an API that publishes it.\n2) Separate topics/consumers per channel, so a slow SMS provider doesn't hold up emails.\n3) No duplicates: record event_id with a unique constraint before sending and skip repeats; pass it as an idempotency key to providers that support one.\n4) Retries with backoff; after N failures, send to a dead-letter topic and alert; optional fallback provider.\n5) User preferences and limits: opt-outs, quiet hours, rate limits per user.\n6) Store status (queued/sent/failed) so support can check what happened.\nKey point: queue + per-channel workers + idempotency + retries with a dead-letter queue."
         }
       ]
     },
     {
       "day": 6,
       "date": "2026-12-14",
-      "level": "Intermediate",
+      "level": "Backend + LLD",
       "questions": [
         {
-          "title": "Cache shows old data",
-          "q": "You added Redis caching to the product API. Now when price changes, users still see the old price for a long time. How do you fix it?",
-          "a": "1) Set a TTL on cache keys so stale data expires.\n2) On update: write DB, then delete (invalidate) the cache key: next read loads fresh data (cache-aside).\n3) Prefer delete over update-cache to avoid race conditions.\n4) For critical data (price at checkout) read from DB, not cache.\n5) Mention cache stampede: when a hot key expires, many requests hit DB: use locking or staggered TTL.\nKey point: every cache needs an invalidation plan."
-        },
-        {
-          "title": "Third-party API is slow",
+          "title": "Backend · Third-party API is slow",
           "q": "Your service calls a third-party address-validation API. When it becomes slow (20s), your whole service slows down and other endpoints also time out. Why, and how do you protect your service?",
           "a": "1) Why: threads/workers/connections get stuck waiting, the pool is exhausted, so unrelated requests also wait.\n2) Always set timeouts (connect + read) on outgoing calls.\n3) Circuit breaker: after repeated failures, fail fast for a while (Resilience4j in Spring; tenacity/pybreaker in Python).\n4) Fallback: skip validation / mark as pending.\n5) Isolate: separate pool (bulkhead) for that dependency.\nKey point: one slow dependency must not take down the whole service."
+        },
+        {
+          "title": "LLD · Constructor with 12 parameters",
+          "q": "An Order class has a constructor with 12 parameters, most of them optional (coupon, gift message, notes, delivery slot...). Calls look like new Order(id, items, null, null, true, null, false, ...) and two booleans got swapped in production. How do you fix this?",
+          "a": "1) Problem: a 'telescoping constructor': positional arguments are unreadable and same-typed ones are easy to swap.\n2) Builder pattern: Order.builder().id(..).items(..).giftMessage(..).build(). Required fields go in the builder's constructor or are checked in build().\n3) build() validates the combination (e.g. a delivery slot is required for express) and returns an immutable object.\n4) Java: Lombok @Builder. Python: keyword-only arguments, a dataclass with defaults or a Pydantic model; named arguments mostly remove the need for a Builder.\n5) Replace boolean flags with enums (DeliveryType.EXPRESS) so they can't be swapped.\nKey point: many optional fields → Builder in Java, named arguments in Python; validate in one place."
         }
       ]
     },
     {
       "day": 7,
       "date": "2026-12-15",
-      "level": "Intermediate → Advanced",
+      "level": "DSA + HLD",
       "questions": [
         {
-          "title": "API slow after deployment",
-          "q": "After yesterday's release your main API went from 300 ms to 6 seconds. No errors in logs. How do you find and fix the cause?",
-          "a": "1) Confirm with metrics: which endpoints, since when (correlate with deploy time).\n2) Quick safety: roll back if user impact is high, investigate after.\n3) Diff the release: new queries, missing index on new column, N+1, new external call, changed pool/timeout config.\n4) Check DB slow query log / EXPLAIN, and APM traces to see where time is spent.\n5) Fix, add a test/alert so it's caught next time.\nKey point: rollback first if needed, then root cause."
+          "title": "DSA · Is there a clear winner?",
+          "q": "A live poll streams millions of votes (candidate IDs). Product wants to know whether any candidate has more than 50% of the votes, using O(1) extra memory: no hashmap of all candidates.",
+          "a": "Pattern: Majority Element (Moore's Voting Algorithm).\n1) Brute force: count with a hashmap, O(n) space; or sort, O(n log n).\n2) Optimal: keep a candidate and a count. Same vote → count+1; different → count−1; when count hits 0, take the current vote as the new candidate.\n3) Second pass: count the candidate's votes and confirm it's more than n/2 (needed when a majority isn't guaranteed).\n4) Complexity: O(n) time, O(1) space.\n5) Edge cases: no majority → the check returns none; exactly 50% is not a majority.\n6) Follow-up: more than n/3 → at most 2 candidates (Majority Element II).\nKey point: different votes cancel each other out; the majority survives."
         },
         {
-          "title": "Order saved, event lost",
-          "q": "Your service saves an order in the DB and then publishes 'order_created' to Kafka. Sometimes the DB save succeeds but the Kafka publish fails, so inventory never updates. How do you fix this?",
-          "a": "1) Dual-write problem: DB and Kafka can't be in one transaction.\n2) Transactional Outbox: in the same DB transaction, insert order + insert row in outbox table.\n3) A separate relay (poller or CDC like Debezium) reads outbox and publishes to Kafka, marks as sent.\n4) Consumers must be idempotent (relay may publish twice).\nKey point: name the pattern (Outbox) and explain why retries alone don't solve it."
+          "title": "HLD · Rate-limit the login API",
+          "q": "Bots are hitting your login API with password guesses. Design a rate limiter: at most 5 attempts per minute per user and 100 per minute per IP, working across 4 app instances.",
+          "a": "1) Where: an API gateway or middleware in front of the login logic.\n2) Algorithms: fixed window (simple, but allows bursts at window edges), sliding window, token bucket (smooth, allows small bursts).\n3) Shared state: 4 instances means counters must live in Redis, e.g. INCR login:{user}:{minute} with EXPIRE 60, done atomically (a Lua script for token bucket).\n4) Response: 429 Too Many Requests with a Retry-After header.\n5) Extras: CAPTCHA or temporary lock after repeated failures, alerts; decide fail-open vs fail-closed if Redis is down.\nKey point: a central counter store + the right algorithm + 429 responses."
         }
       ]
     },
     {
       "day": 8,
       "date": "2026-12-16",
-      "level": "REST basics",
+      "level": "Backend + DSA",
       "questions": [
         {
-          "title": "API returns all 2 lakh rows",
-          "q": "GET /orders returns all orders in one response. It worked at launch; now there are 2 lakh orders and the API is slow and sometimes crashes with out-of-memory. What do you do?",
-          "a": "1) Add pagination: limit/offset for simple cases, cursor/keyset (WHERE id > last_id LIMIT 50) for large tables.\n2) Set a max page size on the server.\n3) Return only needed columns (DTO/response model), not whole entities.\n4) Add filters (date range, status) and an index on the filter/sort columns.\n5) Return total count only if really needed (COUNT(*) is expensive on big tables).\nKey point: never return unbounded lists from an API."
+          "title": "Backend · Order saved, event lost",
+          "q": "Your service saves an order in the DB and then publishes 'order_created' to Kafka. Sometimes the DB save succeeds but the Kafka publish fails, so inventory never updates. How do you fix this?",
+          "a": "1) Dual-write problem: DB and Kafka can't be in one transaction.\n2) Transactional Outbox: in the same DB transaction, insert order + insert row in outbox table.\n3) A separate relay (poller or CDC like Debezium) reads outbox and publishes to Kafka, marks as sent.\n4) Consumers must be idempotent (relay may publish twice).\nKey point: name the pattern (Outbox) and explain why retries alone don't solve it."
         },
         {
-          "title": "Wrong status codes",
-          "q": "Your API returns 200 OK for everything, even errors, with {\"success\": false} in the body. The mobile team complains their retry and error handling is broken. What should change?",
-          "a": "1) Use proper status codes: 400 bad input, 401 not logged in, 403 not allowed, 404 not found, 409 conflict, 422 validation, 500 server error.\n2) Clients, gateways and monitoring rely on status codes for retries and alerts: 4xx should not be retried, 5xx/timeouts can be.\n3) Keep a consistent error body: {code, message, details}.\n4) Use a global exception handler (FastAPI exception_handler / Spring @ControllerAdvice).\nKey point: the status code is the contract; the body adds details."
+          "title": "DSA · Spend that adds up to exactly K",
+          "q": "Finance wants to know how many continuous date ranges had a total spend of exactly ₹K. Daily values can be negative because of refunds.",
+          "a": "Pattern: Count Subarrays with Sum K (prefix sum + hashmap of counts).\n1) Brute force: sum every subarray: O(n²).\n2) Optimal: keep a running sum s and a map of how many times each prefix sum has appeared. At each day, add count[s − K] to the answer, then increment count[s]. Seed count[0] = 1.\n3) Complexity: O(n) time, O(n) space.\n4) Edge cases: K = 0; repeated values; negative values (why a sliding window fails).\n5) Same idea with XOR instead of sum gives Count Subarrays with XOR K.\nKey point: 'how many subarrays sum to K' → prefix sums seen before, stored as counts."
         }
       ]
     },
     {
       "day": 9,
       "date": "2026-12-17",
-      "level": "REST intermediate",
+      "level": "LLD + HLD",
       "questions": [
         {
-          "title": "GET vs POST mistake",
-          "q": "A teammate built a 'delete user' feature as GET /deleteUser?id=5. A browser prefetch/crawler hit the link and deleted users. What is wrong in this design and how should it be built?",
-          "a": "1) GET must be safe (no side effects): browsers, crawlers, caches and prefetchers call GET freely.\n2) Use proper REST: DELETE /users/5.\n3) Protect it: authentication + authorization (only admin/owner can delete).\n4) Return correct status codes: 204 No Content on success, 404 if not found, 403 if not allowed.\n5) Consider soft delete (deleted_at column) so mistakes can be recovered.\nKey point: HTTP method semantics matter: safe/idempotent methods are retried and cached by clients."
+          "title": "LLD · Can't test OrderService",
+          "q": "OrderService creates new MySqlOrderRepository() and new SmtpEmailSender() inside its constructor. Now you can't unit-test it without a real database and mail server, and moving to PostgreSQL means editing OrderService. Which principle is broken and how do you fix it?",
+          "a": "1) Broken: Dependency Inversion: high-level business logic depends directly on concrete low-level classes.\n2) Fix: depend on interfaces (OrderRepository, EmailSender) and pass them in through the constructor (dependency injection).\n3) Spring wires the implementations as beans; in FastAPI use Depends or pass them in when creating the service.\n4) Tests pass fakes or mocks, so no real database or mail server is needed.\n5) Switching to PostgreSQL = a new repository implementation; OrderService doesn't change (Open/Closed too).\n6) If you need whole families of implementations (e.g. AWS vs GCP storage + queue), an Abstract Factory can create them.\nKey point: 'new' of a concrete dependency inside business logic is a design smell."
         },
         {
-          "title": "Double click = two orders",
-          "q": "User clicks 'Place order', network is slow, app retries, and the user gets charged twice. How do you make the place-order API safe to retry?",
-          "a": "1) Idempotency key: client sends a unique Idempotency-Key header per order attempt.\n2) Server stores key → result in DB/Redis with a unique constraint.\n3) Same key again → return the saved result, don't create a new order.\n4) Handle in-progress: if first request is still running, return 409 or wait.\n5) Payment gateways (Razorpay/Stripe) support idempotency keys too, pass them through.\nKey point: retries are normal; design writes so repeating them is harmless."
+          "title": "HLD · Product catalog under heavy reads",
+          "q": "A product catalog gets 50,000 reads per second and only a few hundred updates an hour. The single PostgreSQL database is at 90% CPU. How do you redesign for reads?",
+          "a": "1) Cache-aside in Redis for product details and listing pages, with a TTL and cache deletion on update.\n2) CDN for images and static content, and even for cacheable product JSON.\n3) Read replicas for the remaining database reads; replication lag is fine for browsing, but read the price at checkout from the primary.\n4) Move search and filters to a search engine (Elasticsearch/OpenSearch) instead of LIKE queries.\n5) Denormalise listing data and paginate.\n6) Watch the cache hit ratio and protect hot keys from stampedes.\nKey point: layer the caches, and keep the primary database for writes and critical reads."
         }
       ]
     },
     {
       "day": 10,
       "date": "2026-12-19",
-      "level": "Advanced",
+      "level": "DSA + HLD",
       "questions": [
         {
-          "title": "Traffic spike on sale day",
-          "q": "Tomorrow is a sale. Traffic is expected to be 10x. Your API runs on 2 instances with one database. What do you do to prepare?",
-          "a": "1) Find the bottleneck first: load test (JMeter/Locust/k6).\n2) Scale app horizontally (more instances behind load balancer): app must be stateless.\n3) Protect the DB: cache read-heavy data, read replicas, tune connection pool sizes.\n4) Rate limiting + queue heavy work (orders/emails) via Kafka.\n5) Monitoring and alerts ready; plan for graceful degradation (disable non-critical features).\nKey point: DB is usually the real bottleneck, not the app servers."
+          "title": "DSA · Three products for a gift card",
+          "q": "A customer has a gift card worth X and wants to buy exactly 3 different products whose prices add up to X. Return all unique price triplets. The catalogue has 5,000 products.",
+          "a": "Pattern: 3 Sum.\n1) Brute force: three nested loops: O(n³) ≈ 12,500 crore checks for 5,000 items. Too slow.\n2) Better: fix one item and use a hashset for the other two: O(n²) time but O(n) extra space, and duplicates are awkward.\n3) Optimal: sort the prices; for each i, use two pointers (left, right) on the rest; move them based on whether the sum is too small or too large.\n4) Skip equal values for i, left and right to avoid duplicate triplets.\n5) Complexity: O(n²) time, O(1) extra space (besides the output).\n6) Edge cases: fewer than 3 items; many repeated prices; very large sums.\nKey point: sort + two pointers turns 3 Sum into n separate 2 Sum problems."
         },
         {
-          "title": "Order across 3 services fails midway",
-          "q": "Placing an order calls Order, Payment and Inventory services. Payment succeeds but Inventory fails (out of stock). Money is taken but no order. How do you design this?",
-          "a": "1) No distributed DB transaction across services (2PC is avoided in microservices).\n2) Saga pattern: sequence of local transactions with compensating actions: inventory failed → refund payment → mark order cancelled.\n3) Choreography (events via Kafka) or orchestration (one coordinator service).\n4) Reserve inventory before charging when possible, to reduce compensations.\n5) Every step idempotent + status tracked so it can resume after a crash.\nKey point: eventual consistency with compensation, not rollback."
+          "title": "HLD · Traffic spike on sale day",
+          "q": "Tomorrow is a sale. Traffic is expected to be 10x. Your API runs on 2 instances with one database. What do you do to prepare?",
+          "a": "1) Find the bottleneck first: load test (JMeter/Locust/k6).\n2) Scale app horizontally (more instances behind load balancer): app must be stateless.\n3) Protect the DB: cache read-heavy data, read replicas, tune connection pool sizes.\n4) Rate limiting + queue heavy work (orders/emails) via Kafka.\n5) Monitoring and alerts ready; plan for graceful degradation (disable non-critical features).\nKey point: DB is usually the real bottleneck, not the app servers."
         }
       ]
     }
