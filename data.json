@@ -642,10 +642,9 @@
    "day": 12,
    "title": "Delivery semantics: at-most-once, at-least-once, exactly-once",
    "date": "2026-12-08",
-   "points": [
-    "Notes PDF appears here when you ask Claude for “Kafka Day 12”"
-   ],
-   "links": []
+   "points": [],
+   "links": [],
+   "pdf": "pdfs/Kafka_Day12_Delivery_Semantics.pdf"
   },
   {
    "track": "SQL",
@@ -664,10 +663,10 @@
    "title": "Window functions II: LAG, LEAD and running totals",
    "date": "2026-12-08",
    "points": [
-    "Practice: LeetCode 180 – Consecutive Numbers",
-    "Notes PDF appears here when you ask Claude for “SQL Day 12”"
+    "Practice: LeetCode 180 – Consecutive Numbers"
    ],
-   "links": []
+   "links": [],
+   "pdf": "pdfs/SQL_Day12_Window_Functions_II.pdf"
   },
   {
    "track": "DSA",
