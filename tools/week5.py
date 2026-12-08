@@ -50,7 +50,7 @@ def card(d):
 
 s = [Paragraph("Interview Prep · Week 5", title),
      Paragraph("Dec 7 – Dec 13  ·  DSA (A2Z arrays) · LLD (structural patterns) · Kafka Days 11–15 · SQL Days 11–15 · API concepts", sub), Spacer(1, 8),
-     box("<b>Picking up where we stopped:</b> last week only Days 1 and 2 got done, so this week starts <b>Monday Dec 7</b> with last Saturday's Day 3 topics (Largest Subarray with 0 Sum, Prototype, Kafka 11, SQL 11) and runs <b>Monday to Friday</b>. The API sessions are split across <b>Saturday and Sunday</b>, and from this weekend Shreyash adds <b>1 hour of networking</b> on each weekend day.", bg=WARM, bar=ACC), Spacer(1, 6),
+     box("<b>Picking up where we stopped:</b> last week only Days 1 and 2 got done, so this week starts <b>Monday Dec 7</b> with last Saturday's Day 3 topics (Largest Subarray with 0 Sum, Prototype, Kafka 11, SQL 11) and runs <b>Monday to Friday</b>. The API sessions are split across <b>Saturday and Sunday</b>.", bg=WARM, bar=ACC), Spacer(1, 6),
      table([["Block", "Time"],
             ["Recall: <b>1 Week 2 DSA problem from scratch</b> (20 min) + a quick look back at one older LLD, Kafka and SQL topic, in order (10 min)", "30 min"],
             ["DSA: <b>1 new A2Z problem</b> (2 if they're easy)", "45 min"],
@@ -68,16 +68,14 @@ def wkcard(head, rows):
     wt.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LINEBELOW", (0, 0), (-1, -2), 0.5, LINE), ("BOX", (0, 0), (-1, -1), 0.6, LINE), ("LEFTPADDING", (0, 0), (-1, -1), 8), ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5), ("BACKGROUND", (0, 0), (0, -1), LIGHT)]))
     return [hdr, wt, Spacer(1, 9)]
 
-s.append(KeepTogether(wkcard("Sat, Dec 12  ·  API design (45 min) + Networking (1 hr)", [
+s.append(KeepTogether(wkcard("Sat, Dec 12  ·  API Concepts, Part 1: API design (about 45 min)", [
     ("Topics", "Resource naming, nested resources, HTTP methods and status codes, versioning, pagination (offset vs cursor), filtering and sorting."),
     ("Practice", "Design the endpoints for the Order and Payment project: list, create, cancel an order; paginate a customer's orders."),
-    ("Interview Q", qq("When would you use cursor-based pagination over offset?")),
-    ("Networking", "<b>Shreyash, 1 hr: TCP/IP foundations.</b> OSI vs TCP/IP layers and what lives where; TCP vs UDP; the 3-way handshake and connection teardown (TIME_WAIT); retransmission, flow control (window) and congestion control at a high level.<br/>Practice: capture a curl request with tcpdump and point out SYN, SYN-ACK, ACK and FIN.<br/>"+q("What happens when you type a URL in the browser?"))])))
-s.append(KeepTogether(wkcard("Sun, Dec 13  ·  Request handling (45 min) + Networking (1 hr)", [
+    ("Interview Q", qq("When would you use cursor-based pagination over offset?"))])))
+s.append(KeepTogether(wkcard("Sun, Dec 13  ·  API Concepts, Part 2: Request handling (about 45 min)", [
     ("Topics", "Validation (Pydantic / Bean Validation), consistent error responses, DTOs vs entities, how a request flows through FastAPI and Spring Boot."),
     ("Practice", "Write the request/response DTOs and the error format for \"create order\" in both FastAPI and Spring Boot."),
-    ("Interview Q", qq("Why shouldn't you return database entities directly from an API?")),
-    ("Networking", "<b>Shreyash, 1 hr: IP addressing and routing basics.</b> IPv4 subnetting and CIDR; ARP; default gateway; how a router picks a route (longest prefix match, administrative distance, metric); static vs dynamic routing.<br/>Practice: subnet 10.0.0.0/22 into four networks; read ip route on a Linux box.<br/>"+q("How does a packet get from your laptop to a server in another network?"))]) + [
+    ("Interview Q", qq("Why shouldn't you return database entities directly from an API?"))]) + [
     box("<b>Recall-from-scratch rule:</b> set a 20-minute timer, write the solution without looking at old code or the video, then compare. If you get stuck, note where, and that problem goes on Friday's revision list.", bg=WARM, bar=ACC)]))
 
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pdfs", "Interview_Prep_Week5_Dec7-13.pdf")
