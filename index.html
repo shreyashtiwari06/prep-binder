@@ -132,6 +132,30 @@ button{font:inherit;color:inherit}
 .msg{color:#fff;opacity:.85;padding:24px;text-align:center}
 @media (max-width:520px){.hero{padding:22px 16px 60px}.day b{font-size:19px}.task{padding:14px 13px 12px}.tick span{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--scn:#B23A5B;--scn-soft:#FBE7ED}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--scn:#F08AA6;--scn-soft:#3A1824}}
+:root[data-theme="dark"]{--scn:#F08AA6;--scn-soft:#3A1824}
+.trk-Scenario{--trk:var(--scn);--trk-soft:var(--scn-soft)}
+.views{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.views::-webkit-scrollbar{display:none}
+.views button{white-space:nowrap}
+.scn-intro{color:var(--muted);font-size:14px;margin:18px 4px 12px}
+.scn{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--trk);border-radius:16px;padding:16px}
+.scn.today{box-shadow:0 0 0 2px var(--trk);border-color:var(--trk)}
+.scn.past{opacity:.82}
+.scn-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.scn-head h3{margin:0;font-size:17px;line-height:1.3;flex:1;min-width:0}
+.scn-badge{flex:none;font-size:12px;font-weight:700;border-radius:7px;padding:3px 8px;background:var(--trk);color:#fff}
+.scn-badge.soft{background:var(--trk-soft);color:var(--trk)}
+.scn-q{padding:10px 0;border-top:1px solid var(--line)}
+.scn-q h4{margin:0 0 4px;font-size:15px;line-height:1.35}
+.scn-q p{margin:0;font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.scn-a{margin-top:8px;background:var(--trk-soft);border-radius:10px;padding:10px 12px}
+.scn-a b{display:block;font-size:12px;color:var(--trk);margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
+.scn-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.scn-actions .btn{min-height:40px}
+@media (max-width:520px){.views{gap:2px}.views button{padding:7px 9px;font-size:13.5px}.scn{padding:14px 13px}.scn-actions .btn{flex:1 1 calc(50% - 8px);justify-content:center}.scn-actions .btn.toggle{flex-basis:100%}}
+@media (max-width:400px){.views button{padding:7px 7px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -148,6 +172,7 @@ button{font:inherit;color:inherit}
       <button role="tab" id="v-home" aria-selected="true">Home</button>
       <button role="tab" id="v-day" aria-selected="false">Day by day</button>
       <button role="tab" id="v-lib" aria-selected="false">All notes</button>
+      <button role="tab" id="v-scn" aria-selected="false">Scenarios</button>
     </div>
     <div class="weekbar" id="weekbar">
       <button class="nav" id="prev" aria-label="Previous week">‹</button>
@@ -350,15 +375,76 @@ button{font:inherit;color:inherit}
     const tip=document.createElement("div");tip.className="tip";const tb=document.createElement("b");tb.textContent="Interview tip";tip.append(tb,document.createTextNode(pick(TIPS)));home.appendChild(tip);
     box.appendChild(home);
   }
+  // ---- Scenarios tab (scenarios.json) ----
+  const scn={days:null,failed:false};
+  const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const shortDate=s=>{const d=D(s);return WD[d.getDay()]+", "+d.getDate()+" "+MO[d.getMonth()];};
+  function qBlocks(day,key){const out=[];(day.questions||[]).forEach((q,i)=>{out.push("*Q"+(i+1)+". "+q.title+"*",q[key],"");});out.pop();return out;}
+  function questionsText(day){return ["*🧩 Daily Scenario – "+shortDate(day.date)+"*","_Answer in your own stack. Answers drop tomorrow._",""].concat(qBlocks(day,"q")).join("\n");}
+  function answersText(day){return ["*✅ Answers – "+shortDate(day.date)+"*",""].concat(qBlocks(day,"a")).join("\n");}
+  function fallbackCopy(text){
+    const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");
+    ta.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";
+    document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,text.length);
+    let ok=false;try{ok=document.execCommand("copy");}catch(e){}
+    ta.remove();return ok;
+  }
+  function copyText(text){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(text).then(()=>true,()=>fallbackCopy(text));}
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function copyBtn(label,getText,ghost){
+    const b=document.createElement("button");b.type="button";b.className="btn"+(ghost?" ghost":"");b.textContent=label;
+    b.onclick=()=>copyText(getText()).then(ok=>{b.textContent=ok?"Copied!":"Copy failed";setTimeout(()=>{b.textContent=label;},1600);});
+    return b;
+  }
+  function scenarioCard(day,kind){
+    const c=document.createElement("article");c.className="scn trk-Scenario "+kind;
+    const head=document.createElement("div");head.className="scn-head";
+    const h=document.createElement("h3");h.textContent="Day "+day.day+" · "+shortDate(day.date)+(day.level?" · "+day.level:"");head.appendChild(h);
+    if(kind==="today"){const b=document.createElement("span");b.className="scn-badge";b.textContent="Today";head.appendChild(b);}
+    else if(kind==="upcoming"){const b=document.createElement("span");b.className="scn-badge soft";b.textContent="Upcoming";head.appendChild(b);}
+    c.appendChild(head);
+    const answers=[];
+    (day.questions||[]).forEach((q,i)=>{
+      const w=document.createElement("div");w.className="scn-q";
+      const t=document.createElement("h4");t.textContent="Q"+(i+1)+". "+q.title;
+      const p=document.createElement("p");p.textContent=q.q;
+      const a=document.createElement("div");a.className="scn-a";a.hidden=true;
+      const ab=document.createElement("b");ab.textContent="Answer";const ap=document.createElement("p");ap.textContent=q.a;a.append(ab,ap);
+      answers.push(a);w.append(t,p,a);c.appendChild(w);
+    });
+    const act=document.createElement("div");act.className="scn-actions";
+    const tg=document.createElement("button");tg.type="button";tg.className="btn ghost toggle";tg.textContent="Show answers";tg.setAttribute("aria-expanded","false");
+    tg.onclick=()=>{const open=tg.getAttribute("aria-expanded")!=="true";answers.forEach(a=>a.hidden=!open);tg.setAttribute("aria-expanded",String(open));tg.textContent=open?"Hide answers":"Show answers";};
+    act.append(tg,copyBtn("Copy questions",()=>questionsText(day)),copyBtn("Copy answers",()=>answersText(day),true));
+    c.appendChild(act);return c;
+  }
+  function renderScenarios(){
+    const box=$("content");box.textContent="";
+    if(scn.failed){box.innerHTML='<p class="empty">The scenarios couldn’t be loaded. Refresh the page to try again.</p>';return;}
+    if(!scn.days){box.innerHTML='<p class="empty">Loading…</p>';return;}
+    const days=scn.days.filter(d=>d&&d.date);
+    if(!days.length){box.innerHTML='<p class="empty">No scenarios added yet.</p>';return;}
+    const today=days.filter(d=>d.date===todayIso), up=days.filter(d=>d.date>todayIso).sort((a,b)=>a.date<b.date?-1:1), past=days.filter(d=>d.date<todayIso).sort((a,b)=>a.date<b.date?1:-1);
+    const intro=document.createElement("p");intro.className="scn-intro";intro.textContent="One scenario card a day. Copy the questions to WhatsApp, then send the answers the next day.";box.appendChild(intro);
+    const stack=document.createElement("div");stack.className="stack";
+    today.forEach(d=>stack.appendChild(scenarioCard(d,"today")));up.forEach(d=>stack.appendChild(scenarioCard(d,"upcoming")));past.forEach(d=>stack.appendChild(scenarioCard(d,"past")));
+    box.appendChild(stack);
+  }
+  fetch("scenarios.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{scn.days=Array.isArray(d.days)?d.days:[];if(st.view==="scn")renderScenarios();})
+    .catch(()=>{scn.failed=true;if(st.view==="scn")renderScenarios();});
+
   function render(){
-    $("v-home").setAttribute("aria-selected",String(st.view==="home"));$("v-day").setAttribute("aria-selected",String(st.view==="day"));$("v-lib").setAttribute("aria-selected",String(st.view==="lib"));
+    $("v-home").setAttribute("aria-selected",String(st.view==="home"));$("v-day").setAttribute("aria-selected",String(st.view==="day"));$("v-lib").setAttribute("aria-selected",String(st.view==="lib"));$("v-scn").setAttribute("aria-selected",String(st.view==="scn"));
     if(st.sel) st.weekStart=iso(monday(D(st.sel)));
     renderWeek();progress();
-    if(st.view==="day") renderDay(); else if(st.view==="lib") renderLib(); else renderHome();
+    if(st.view==="day") renderDay(); else if(st.view==="lib") renderLib(); else if(st.view==="scn") renderScenarios(); else renderHome();
   }
   $("v-home").onclick=()=>{st.view="home";render();};
   $("v-day").onclick=()=>{st.view="day";render();};
   $("v-lib").onclick=()=>{st.view="lib";render();};
+  $("v-scn").onclick=()=>{st.view="scn";render();};
   $("prev").onclick=()=>{const ws=weeks(),i=ws.indexOf(st.weekStart);if(i>0){st.sel=ws[i-1];render();}};
   $("next").onclick=()=>{const ws=weeks(),i=ws.indexOf(st.weekStart);if(i<ws.length-1){st.sel=ws[i+1];render();}};
 

@@ -1,0 +1,176 @@
+{
+  "title": "Daily Scenario",
+  "note": "Generic backend scenarios. Answer in your own stack (FastAPI / Spring Boot). Answers drop next day.",
+  "days": [
+    {
+      "day": 1,
+      "date": "2026-12-08",
+      "level": "Basics",
+      "questions": [
+        {
+          "title": "Login works locally, fails on server",
+          "q": "Your login API works on your laptop but returns 500 on the server after deployment. Logs show nothing useful. What do you check, in what order?",
+          "a": "1) Reproduce with the exact request (curl/Postman) and get the real error: turn on proper error logging/stack traces on the server.\n2) Check config differences: env variables, DB URL, secrets (JWT key), missing .env on server.\n3) Check connectivity: can the server reach the DB/Redis? Firewall/security group, wrong host/port.\n4) Check versions: dependency/runtime version mismatch between local and server.\n5) Check DB state: migrations not run on server, missing table/column.\nKey point: never debug blind, first make the error visible, then compare local vs server environment."
+        },
+        {
+          "title": "Same email registered twice",
+          "q": "Your signup API checks 'does this email exist?' and then inserts the user. Still, the DB has the same email twice. How did this happen and how do you fix it?",
+          "a": "1) Race condition: two requests (double click / retry) both run the check before either inserts, so both pass.\n2) App-level check alone is never enough.\n3) Fix at DB level: UNIQUE constraint on email (store lowercase/normalized).\n4) Catch the unique-violation error in code and return 409 Conflict.\n5) Frontend: disable button after click (nice to have, not the real fix).\nKey point: uniqueness must be guaranteed by the database, not by a SELECT-then-INSERT."
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-12-09",
+      "level": "Basics",
+      "questions": [
+        {
+          "title": "Passwords stored in plain text",
+          "q": "You join a project and find passwords stored as plain text in the users table. What risks does this create and how do you fix it without forcing all users to reset?",
+          "a": "1) Risk: one DB leak/backup leak exposes every user, and users reuse passwords on other sites.\n2) Use a slow, salted hash: bcrypt/argon2 (passlib in Python, BCryptPasswordEncoder in Spring). Never MD5/SHA1, never encryption.\n3) Migration: hash all existing plain passwords in a one-time script (bcrypt(plain)), or hash on next successful login.\n4) Restrict who can read the DB and logs; make sure passwords are not logged in requests.\nKey point: store hashes, compare with the library's verify function."
+        },
+        {
+          "title": "One query is slow",
+          "q": "SELECT * FROM orders WHERE customer_id = 42 takes 5 seconds. The table has 50 lakh rows. How do you find out why and fix it?",
+          "a": "1) Run EXPLAIN / EXPLAIN ANALYZE: look for a full table scan (Seq Scan).\n2) Add an index on customer_id (composite like (customer_id, created_at) if you also sort/filter by date).\n3) Select only needed columns instead of SELECT *.\n4) Re-check EXPLAIN: should now use Index Scan.\n5) Know the trade-off: indexes speed reads but slow writes and use space.\nKey point: always prove with EXPLAIN before and after, don't guess."
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-12-10",
+      "level": "Basics",
+      "questions": [
+        {
+          "title": "Secrets pushed to GitHub",
+          "q": "A developer committed the DB password and an API key to a public GitHub repo. What do you do immediately and what do you change so it never happens again?",
+          "a": "Immediately:\n1) Rotate the secrets (change DB password, revoke API key): deleting the commit is not enough, it is already exposed.\n2) Check access logs for misuse.\n3) Remove from git history (git filter-repo/BFG) after rotation.\nPrevent:\n4) Keep secrets in env variables / secret manager, never in code; .env in .gitignore.\n5) Add secret scanning (GitHub secret scanning, pre-commit hooks).\nKey point: rotate first, clean up second."
+        },
+        {
+          "title": "N+1 queries",
+          "q": "An API lists 100 orders with their customer name. Logs show 101 SQL queries per request. What is this problem called and how do you fix it?",
+          "a": "1) N+1 problem: 1 query for orders + 1 query per order to load its customer (lazy loading).\n2) Fix with a JOIN / eager load: JOIN FETCH or @EntityGraph in JPA; joinedload/selectinload in SQLAlchemy.\n3) Or batch load: WHERE customer_id IN (...).\n4) Turn on SQL logging in dev to catch it early.\nKey point: watch the number of queries per request, not just the time of one query."
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "date": "2026-12-12",
+      "level": "Basics → Intermediate",
+      "questions": [
+        {
+          "title": "Lost update",
+          "q": "Two support agents open the same order. One changes the address, the other changes the quantity, both click save. One change silently disappears. Why, and how do you prevent it?",
+          "a": "1) Lost update: both read version A, both write full row, last write wins.\n2) Optimistic locking: add a version column; UPDATE ... WHERE id=? AND version=?; if 0 rows updated → conflict (409), ask user to reload. (@Version in JPA, version_id_col in SQLAlchemy.)\n3) Pessimistic locking: SELECT ... FOR UPDATE when conflicts are frequent and short.\n4) Update only changed fields (PATCH), not the full row.\nKey point: optimistic for low conflict (most web apps), pessimistic for high-contention rows like stock."
+        },
+        {
+          "title": "Slow email in signup",
+          "q": "Signup takes 4 seconds because it sends a welcome email inside the request. Sometimes the email server is down and signup fails completely. How do you redesign it?",
+          "a": "1) Signup should not depend on email: save user, return 201 quickly.\n2) Send email asynchronously: background task (FastAPI BackgroundTasks / Spring @Async) for simple cases, or a queue (Kafka/RabbitMQ/Celery) for reliability.\n3) With a queue, a worker retries with backoff if the email server is down.\n4) Store email status so failed emails can be retried or alerted.\nKey point: move slow, non-critical side effects out of the request path."
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "date": "2026-12-13",
+      "level": "Intermediate",
+      "questions": [
+        {
+          "title": "Prod-only bug",
+          "q": "A bug happens only in production, randomly, and you can't reproduce it locally. How do you debug it?",
+          "a": "1) Collect facts: exact time, user, request, frequency. Correlate with deploys/traffic.\n2) Logs with a request/correlation ID so you can follow one request end to end.\n3) Compare environments: data volume, config, concurrency, versions.\n4) Think 'random' = race condition, timeout, specific data, one bad instance/node, memory leak.\n5) Add targeted logging/metrics, deploy, wait for it again; reproduce with prod-like data in staging.\nKey point: show a structured approach and observability, not guessing."
+        },
+        {
+          "title": "Kafka consumer processes twice",
+          "q": "Your consumer reads a 'payment_done' event, sends an invoice email, then crashes before committing the offset. After restart it sends the invoice again. Why, and how do you handle it?",
+          "a": "1) Kafka gives at-least-once by default: offset not committed → message redelivered.\n2) Make the consumer idempotent: store processed event IDs (unique constraint) and skip duplicates.\n3) Commit offset after successful processing (manual commit), never before.\n4) Producer side: enable.idempotence=true, acks=all to avoid producer duplicates.\nKey point: assume duplicates will happen; design the consumer to handle them."
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "date": "2026-12-14",
+      "level": "Intermediate",
+      "questions": [
+        {
+          "title": "Cache shows old data",
+          "q": "You added Redis caching to the product API. Now when price changes, users still see the old price for a long time. How do you fix it?",
+          "a": "1) Set a TTL on cache keys so stale data expires.\n2) On update: write DB, then delete (invalidate) the cache key: next read loads fresh data (cache-aside).\n3) Prefer delete over update-cache to avoid race conditions.\n4) For critical data (price at checkout) read from DB, not cache.\n5) Mention cache stampede: when a hot key expires, many requests hit DB: use locking or staggered TTL.\nKey point: every cache needs an invalidation plan."
+        },
+        {
+          "title": "Third-party API is slow",
+          "q": "Your service calls a third-party address-validation API. When it becomes slow (20s), your whole service slows down and other endpoints also time out. Why, and how do you protect your service?",
+          "a": "1) Why: threads/workers/connections get stuck waiting, the pool is exhausted, so unrelated requests also wait.\n2) Always set timeouts (connect + read) on outgoing calls.\n3) Circuit breaker: after repeated failures, fail fast for a while (Resilience4j in Spring; tenacity/pybreaker in Python).\n4) Fallback: skip validation / mark as pending.\n5) Isolate: separate pool (bulkhead) for that dependency.\nKey point: one slow dependency must not take down the whole service."
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "date": "2026-12-15",
+      "level": "Intermediate → Advanced",
+      "questions": [
+        {
+          "title": "API slow after deployment",
+          "q": "After yesterday's release your main API went from 300 ms to 6 seconds. No errors in logs. How do you find and fix the cause?",
+          "a": "1) Confirm with metrics: which endpoints, since when (correlate with deploy time).\n2) Quick safety: roll back if user impact is high, investigate after.\n3) Diff the release: new queries, missing index on new column, N+1, new external call, changed pool/timeout config.\n4) Check DB slow query log / EXPLAIN, and APM traces to see where time is spent.\n5) Fix, add a test/alert so it's caught next time.\nKey point: rollback first if needed, then root cause."
+        },
+        {
+          "title": "Order saved, event lost",
+          "q": "Your service saves an order in the DB and then publishes 'order_created' to Kafka. Sometimes the DB save succeeds but the Kafka publish fails, so inventory never updates. How do you fix this?",
+          "a": "1) Dual-write problem: DB and Kafka can't be in one transaction.\n2) Transactional Outbox: in the same DB transaction, insert order + insert row in outbox table.\n3) A separate relay (poller or CDC like Debezium) reads outbox and publishes to Kafka, marks as sent.\n4) Consumers must be idempotent (relay may publish twice).\nKey point: name the pattern (Outbox) and explain why retries alone don't solve it."
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "date": "2026-12-16",
+      "level": "REST basics",
+      "questions": [
+        {
+          "title": "API returns all 2 lakh rows",
+          "q": "GET /orders returns all orders in one response. It worked at launch; now there are 2 lakh orders and the API is slow and sometimes crashes with out-of-memory. What do you do?",
+          "a": "1) Add pagination: limit/offset for simple cases, cursor/keyset (WHERE id > last_id LIMIT 50) for large tables.\n2) Set a max page size on the server.\n3) Return only needed columns (DTO/response model), not whole entities.\n4) Add filters (date range, status) and an index on the filter/sort columns.\n5) Return total count only if really needed (COUNT(*) is expensive on big tables).\nKey point: never return unbounded lists from an API."
+        },
+        {
+          "title": "Wrong status codes",
+          "q": "Your API returns 200 OK for everything, even errors, with {\"success\": false} in the body. The mobile team complains their retry and error handling is broken. What should change?",
+          "a": "1) Use proper status codes: 400 bad input, 401 not logged in, 403 not allowed, 404 not found, 409 conflict, 422 validation, 500 server error.\n2) Clients, gateways and monitoring rely on status codes for retries and alerts: 4xx should not be retried, 5xx/timeouts can be.\n3) Keep a consistent error body: {code, message, details}.\n4) Use a global exception handler (FastAPI exception_handler / Spring @ControllerAdvice).\nKey point: the status code is the contract; the body adds details."
+        }
+      ]
+    },
+    {
+      "day": 9,
+      "date": "2026-12-17",
+      "level": "REST intermediate",
+      "questions": [
+        {
+          "title": "GET vs POST mistake",
+          "q": "A teammate built a 'delete user' feature as GET /deleteUser?id=5. A browser prefetch/crawler hit the link and deleted users. What is wrong in this design and how should it be built?",
+          "a": "1) GET must be safe (no side effects): browsers, crawlers, caches and prefetchers call GET freely.\n2) Use proper REST: DELETE /users/5.\n3) Protect it: authentication + authorization (only admin/owner can delete).\n4) Return correct status codes: 204 No Content on success, 404 if not found, 403 if not allowed.\n5) Consider soft delete (deleted_at column) so mistakes can be recovered.\nKey point: HTTP method semantics matter: safe/idempotent methods are retried and cached by clients."
+        },
+        {
+          "title": "Double click = two orders",
+          "q": "User clicks 'Place order', network is slow, app retries, and the user gets charged twice. How do you make the place-order API safe to retry?",
+          "a": "1) Idempotency key: client sends a unique Idempotency-Key header per order attempt.\n2) Server stores key → result in DB/Redis with a unique constraint.\n3) Same key again → return the saved result, don't create a new order.\n4) Handle in-progress: if first request is still running, return 409 or wait.\n5) Payment gateways (Razorpay/Stripe) support idempotency keys too, pass them through.\nKey point: retries are normal; design writes so repeating them is harmless."
+        }
+      ]
+    },
+    {
+      "day": 10,
+      "date": "2026-12-19",
+      "level": "Advanced",
+      "questions": [
+        {
+          "title": "Traffic spike on sale day",
+          "q": "Tomorrow is a sale. Traffic is expected to be 10x. Your API runs on 2 instances with one database. What do you do to prepare?",
+          "a": "1) Find the bottleneck first: load test (JMeter/Locust/k6).\n2) Scale app horizontally (more instances behind load balancer): app must be stateless.\n3) Protect the DB: cache read-heavy data, read replicas, tune connection pool sizes.\n4) Rate limiting + queue heavy work (orders/emails) via Kafka.\n5) Monitoring and alerts ready; plan for graceful degradation (disable non-critical features).\nKey point: DB is usually the real bottleneck, not the app servers."
+        },
+        {
+          "title": "Order across 3 services fails midway",
+          "q": "Placing an order calls Order, Payment and Inventory services. Payment succeeds but Inventory fails (out of stock). Money is taken but no order. How do you design this?",
+          "a": "1) No distributed DB transaction across services (2PC is avoided in microservices).\n2) Saga pattern: sequence of local transactions with compensating actions: inventory failed → refund payment → mark order cancelled.\n3) Choreography (events via Kafka) or orchestration (one coordinator service).\n4) Reserve inventory before charging when possible, to reduce compensations.\n5) Every step idempotent + status tracked so it can resume after a crash.\nKey point: eventual consistency with compensation, not rollback."
+        }
+      ]
+    }
+  ]
+}
