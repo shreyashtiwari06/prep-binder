@@ -696,7 +696,8 @@
     "Adding behaviour by wrapping an object instead of subclassing",
     "Practice: coffee with add-ons, or a logging/caching wrapper around a service"
    ],
-   "links": []
+   "links": [],
+   "pdf": "pdfs/LLD_Day13_Decorator_Pattern.pdf"
   },
   {
    "track": "Kafka",
