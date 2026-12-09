@@ -117,6 +117,12 @@ s += [Paragraph("7. Code", h1),
       Paragraph("<b>At-least-once consumer in Python</b> (the everyday pattern)", h3),
       code("from confluent_kafka import Consumer\n\nc = Consumer({\n    \"bootstrap.servers\": \"localhost:9092\",\n    \"group.id\": \"order-svc\",\n    \"enable.auto.commit\": True,\n    \"enable.auto.offset.store\": False,   # don't mark done on poll()\n})\nc.subscribe([\"orders\"])\n\n"
            "while True:\n    msg = c.poll(1.0)\n    if msg is None or msg.error():\n        continue\n    save_order(msg.value())    # idempotent: upsert by order id\n    c.store_offsets(msg)       # now it can be auto-committed"),
+      KeepTogether([Paragraph("<b>At-least-once consumer in Java</b> (the same pattern)", h3),
+      code("Properties p = new Properties();\np.put(\"bootstrap.servers\", \"localhost:9092\");\np.put(\"group.id\", \"order-svc\");\np.put(\"enable.auto.commit\", \"false\");               // commit ourselves\n"
+           "p.put(\"key.deserializer\", StringDeserializer.class.getName());\np.put(\"value.deserializer\", StringDeserializer.class.getName());\n\n"
+           "try (KafkaConsumer<String, String> c = new KafkaConsumer<>(p)) {\n    c.subscribe(List.of(\"orders\"));\n    while (true) {\n        ConsumerRecords<String, String> records = c.poll(Duration.ofMillis(500));\n"
+           "        for (ConsumerRecord<String, String> r : records) {\n            saveOrder(r.value());                  // idempotent: upsert by order id\n        }\n"
+           "        if (!records.isEmpty()) c.commitSync();  // only after the whole batch is processed\n    }\n}")]),
       KeepTogether([Paragraph("<b>Exactly-once consume-transform-produce in Python</b>", h3),
       code("consumer = Consumer({\"bootstrap.servers\": \"localhost:9092\", \"group.id\": \"payment-svc\",\n                     \"enable.auto.commit\": False, \"isolation.level\": \"read_committed\"})\n"
            "producer = Producer({\"bootstrap.servers\": \"localhost:9092\",\n                     \"transactional.id\": \"payment-svc-0\"})\nconsumer.subscribe([\"orders\"])\nproducer.init_transactions()\n\n"

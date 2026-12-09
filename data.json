@@ -703,10 +703,9 @@
    "day": 13,
    "title": "Retention, log compaction, ZooKeeper vs KRaft",
    "date": "2026-12-09",
-   "points": [
-    "Notes PDF appears here when you ask Claude for “Kafka Day 13”"
-   ],
-   "links": []
+   "points": [],
+   "links": [],
+   "pdf": "pdfs/Kafka_Day13_Retention_Compaction_KRaft.pdf"
   },
   {
    "track": "SQL",
@@ -714,10 +713,10 @@
    "title": "CTEs (WITH clauses)",
    "date": "2026-12-09",
    "points": [
-    "Practice: LeetCode 185 – Department Top Three Salaries",
-    "Notes PDF appears here when you ask Claude for “SQL Day 13”"
+    "Practice: LeetCode 185 – Department Top Three Salaries"
    ],
-   "links": []
+   "links": [],
+   "pdf": "pdfs/SQL_Day13_CTEs.pdf"
   },
   {
    "track": "DSA",
