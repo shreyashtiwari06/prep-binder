@@ -28,8 +28,8 @@ Paste this whole file into a new chat (or say "read HANDOFF.md from my repo") so
 - Week 4: Thu DSA 9 3 Sum / LLD Abstract Factory / Kafka 9 / SQL 9 · Fri 4 Sum / Builder / Kafka 10 / SQL 10 · Sat Largest Subarray 0 Sum + weekly revision / Prototype / Kafka 11 / SQL 11.
 - **Week 4 (Dec 3–6): only Days 1–2 were done.** Week 5 (`tools/week5.py`, `pdfs/Interview_Prep_Week5_Dec7-13.pdf`) runs **Mon Dec 7 – Fri Dec 11** with Day 11–15 topics, then API on Sat + Sun.
 - **Week 5 recall (DSA from scratch / look-back):** Mon Rearrange by Sign / LSP·K3·S3 · Tue Longest Consecutive Sequence / ISP·K4·S4 · Wed Majority Element / DIP·K5·S5 · Thu Print Max-Sum Subarray / DRY-KISS·K6·S6 · Fri Best Time to Buy and Sell Stock / Singleton·K7·S7. **Next plan continues with:** Leaders in an Array, then Week 3 DSA problems (Set Matrix Zeroes, Rotate Matrix, Spiral, Subarray Sum K, Pascal's, Majority II); look-back Factory Method·K8·S8, then Week 4 topics (Abstract Factory·K9·S9 ...).
-- **Kafka**: Days 1–13 PDFs on site (`tools/kd13.py`). Every code section must have both a Python and a Java example. Week 5 = Days 11–15 (12 delivery semantics, 13 retention/compaction/KRaft, 14 Docker + CLI, 15 producer/consumer in Python and Java). Days 16–20 fall Mon Dec 14 – Fri Dec 18; site counter `KAFKA_END` = Dec 18.
-- **SQL**: Days 1–13 PDFs on site (`tools/sql13.py`). Week 5 = 12 window functions II (LC 180), 13 CTEs (LC 185), 14 recursive CTEs (org chart), 15 date/string functions (LC 1193).
+- **Kafka**: Days 1–14 PDFs on site (`tools/kd14.py`). Every code section must have both a Python and a Java example. Week 5 = Days 11–15 (12 delivery semantics, 13 retention/compaction/KRaft, 14 Docker + CLI, 15 producer/consumer in Python and Java). Days 16–20 fall Mon Dec 14 – Fri Dec 18; site counter `KAFKA_END` = Dec 18.
+- **SQL**: Days 1–14 PDFs on site (`tools/sql14.py`). Week 5 = 12 window functions II (LC 180), 13 CTEs (LC 185), 14 recursive CTEs (org chart), 15 date/string functions (LC 1193).
 - **DSA (A2Z arrays)** after Week 5: Count Inversions, Reverse Pairs, Max Product Subarray, then Binary Search step.
 - **LLD** after Proxy: Composite, Bridge, then behavioural patterns (Strategy, Observer, ...).
 - **API weekends**: Weekend 2 topics are on Sat Dec 12 (API design) and Sun Dec 13 (request handling). Then next weekends: DB + ORM, then security, then the project.
@@ -78,3 +78,6 @@ Paste this whole file into a new chat (or say "read HANDOFF.md from my repo") so
 - When we share updates, summarise what went well, the backlog, and one pattern to improve, without lecturing.
 - Give WhatsApp-ready messages in code blocks when asked (English or Hinglish).
 - For each new day: make the Kafka/SQL PDFs, upload them, and attach them to the right **date** in `data.json`.
+
+- **Dec 11:** Thursday's Day 14 topics (Facade, Kafka 14, SQL 14, DSA Merge Two Sorted Arrays) were done on Fri Dec 11; Friday's Day 15 topics moved to Mon Dec 14 (start Week 6 with them).
+- **LLD notes use the story format** (`tools/story.py` helpers; see `lld13.py`, `lld14.py`): problem → failing attempts → pattern, THINK FIRST prompts, Java and Python side by side, exercise with solution, cheat card.

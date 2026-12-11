@@ -723,8 +723,8 @@
    "track": "DSA",
    "day": 14,
    "title": "Merge Two Sorted Arrays Without Extra Space",
-   "when": "Week 5, Thu Dec 10",
-   "date": "2026-12-10",
+   "when": "Week 5, Fri Dec 11 (moved from Thu)",
+   "date": "2026-12-11",
    "points": [
     "Merge Two Sorted Arrays Without Extra Space",
     "Recall from scratch (Week 2): Print the Max-Sum Subarray",
@@ -741,41 +741,41 @@
    "track": "LLD",
    "day": 14,
    "title": "Facade pattern",
-   "when": "Week 5, Thu Dec 10",
-   "date": "2026-12-10",
+   "when": "Week 5, Fri Dec 11 (moved from Thu)",
+   "date": "2026-12-11",
    "points": [
     "One simple entry point over a complex subsystem",
     "Practice: an OrderFacade over inventory, payment and shipping"
    ],
-   "links": []
+   "links": [],
+   "pdf": "pdfs/LLD_Day14_Facade_Pattern.pdf"
   },
   {
    "track": "Kafka",
    "day": 14,
    "title": "Hands-on: Kafka in Docker + CLI",
-   "date": "2026-12-10",
-   "points": [
-    "Notes PDF appears here when you ask Claude for “Kafka Day 14”"
-   ],
-   "links": []
+   "date": "2026-12-11",
+   "points": [],
+   "links": [],
+   "pdf": "pdfs/Kafka_Day14_Docker_and_CLI.pdf"
   },
   {
    "track": "SQL",
    "day": 14,
    "title": "Recursive CTEs: hierarchies and series",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "points": [
-    "Practice: build an org chart from an employees table",
-    "Notes PDF appears here when you ask Claude for “SQL Day 14”"
+    "Practice: build the org chart from your own employees table"
    ],
-   "links": []
+   "links": [],
+   "pdf": "pdfs/SQL_Day14_Recursive_CTEs.pdf"
   },
   {
    "track": "DSA",
    "day": 15,
    "title": "Find the Repeating and Missing Number",
-   "when": "Week 5, Fri Dec 11",
-   "date": "2026-12-11",
+   "when": "Week 6, Mon Dec 14 (moved from Fri)",
+   "date": "2026-12-14",
    "points": [
     "Find the Repeating and Missing Number",
     "Recall from scratch (Week 2): Best Time to Buy and Sell Stock",
@@ -793,8 +793,8 @@
    "track": "LLD",
    "day": 15,
    "title": "Proxy pattern",
-   "when": "Week 5, Fri Dec 11",
-   "date": "2026-12-11",
+   "when": "Week 6, Mon Dec 14 (moved from Fri)",
+   "date": "2026-12-14",
    "points": [
     "A stand-in that controls access: lazy loading, caching, access checks",
     "Practice: a lazy-loading image proxy or a rate-limited API client"
@@ -805,7 +805,7 @@
    "track": "Kafka",
    "day": 15,
    "title": "Hands-on: producer and consumer in Python and Java",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "points": [
     "Notes PDF appears here when you ask Claude for “Kafka Day 15”"
    ],
@@ -815,7 +815,7 @@
    "track": "SQL",
    "day": 15,
    "title": "Date and string functions",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "points": [
     "Practice: LeetCode 1193 – Monthly Transactions I",
     "Notes PDF appears here when you ask Claude for “SQL Day 15”"
